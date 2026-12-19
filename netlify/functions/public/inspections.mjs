@@ -10,7 +10,7 @@
  * Enforces rate limiting based on client IP address.
  */
 
-import { createResponse, createErrorResponse, parseJsonBody } from "../../_shared/response.mjs";
+import { createResponse, createErrorResponse, parseJsonBody } from "../_shared/response.mjs";
 import { createInspectionRequest } from "../../../../src/services/inspection-service.mjs";
 
 const handler = async (request) => {

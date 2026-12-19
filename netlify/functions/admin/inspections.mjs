@@ -10,7 +10,7 @@
  */
 
 import { withAdminAuth } from "../../../../src/security/middleware.mjs";
-import { createResponse, createErrorResponse } from "../../../_shared/response.mjs";
+import { createResponse, createErrorResponse } from "../_shared/response.mjs";
 import { getInspections } from "../../../../src/services/inspection-service.mjs";
 
 const handler = async (request) => {

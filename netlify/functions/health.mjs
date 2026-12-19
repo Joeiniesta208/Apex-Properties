@@ -11,7 +11,7 @@
  * connection strings, credentials, or collection details are exposed.
  */
 
-import { createResponse, createErrorResponse } from "../_shared/response.mjs";
+import { createResponse, createErrorResponse } from "./_shared/response.mjs";
 import { getDb, isDbConnected } from "../../src/database/connection.mjs";
 
 const handler = async (request) => {

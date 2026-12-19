@@ -9,7 +9,7 @@
  * Does NOT require authentication. Public endpoint.
  */
 
-import { createResponse, createErrorResponse } from "../../_shared/response.mjs";
+import { createResponse, createErrorResponse } from "../_shared/response.mjs";
 import { getPublishedProperties } from "../../../../src/services/property-moderation.service.mjs";
 
 const handler = async (request) => {

@@ -12,7 +12,7 @@
  */
 
 import { withAdminAuth } from "../../../../../src/security/middleware.mjs";
-import { createResponse, createErrorResponse } from "../../../_shared/response.mjs";
+import { createResponse, createErrorResponse } from "../_shared/response.mjs";
 import { getDb, isDbConnected } from "../../../../../src/database/connection.mjs";
 
 const PROPERTIES_COLLECTION = "properties";
