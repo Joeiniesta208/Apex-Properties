@@ -1,6 +1,14 @@
 [build]
   publish = "site"
   functions = "netlify/functions"
+  # NOTE (Phase 28): Netlify Secrets Scanning narrow exclusions.
+  # The SECRETS_SCAN_OMIT_KEYS build env var can be used to prevent the
+  # scanner from flagging non-secret environment variable names.
+  # Configure per-build via Netlify UI > Build & deploy > Build environment
+  # variables, or via the CLI: netlify build --env SECRETS_SCAN_OMIT_KEYS="AWS_LAMBDA_JS_RUNTIME,MONGODB_DB_NAME"
+  # Only the confirmed non-secret variable names should be listed.
+  # Do NOT add ADMIN_BOOTSTRAP_EMAIL unless a justified reason is documented.
+  SECRETS_SCAN_OMIT_KEYS="AWS_LAMBDA_JS_RUNTIME,MONGODB_DB_NAME"
 
 [dev]
   command = "npm run dev"
