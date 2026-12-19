@@ -7,7 +7,7 @@
  * Does NOT require authentication.
  */
 
-import { createResponse, createErrorResponse } from "../_shared/response.mjs";
+import { createResponse, createErrorResponse } from "../../_shared/response.mjs";
 import { getPublishedPropertyById } from "../../../../src/services/property-moderation.service.mjs";
 
 const handler = async (request) => {

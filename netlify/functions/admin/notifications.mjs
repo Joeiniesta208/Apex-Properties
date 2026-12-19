@@ -10,9 +10,9 @@
  * with pagination.
  */
 
-import { withAdminAuth } from "../../../../../src/security/middleware.mjs";
-import { createResponse, createErrorResponse } from "../../../_shared/response.mjs";
-import { getNotificationStatus } from "../../../../../src/services/notification-outbox.mjs";
+import { withAdminAuth } from "../../../src/security/middleware.mjs";
+import { createResponse, createErrorResponse } from "../_shared/response.mjs";
+import { getNotificationStatus } from "../../../src/services/notification-outbox.mjs";
 
 const handler = async (request) => {
   // Only GET allowed

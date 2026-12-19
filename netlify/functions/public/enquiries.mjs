@@ -11,7 +11,7 @@
  */
 
 import { createResponse, createErrorResponse, parseJsonBody } from "../_shared/response.mjs";
-import { createEnquiry } from "../../../../src/services/enquiry-service.mjs";
+import { createEnquiry } from "../../../src/services/enquiry-service.mjs";
 
 const handler = async (request) => {
   // Only POST allowed

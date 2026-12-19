@@ -10,7 +10,7 @@
  * The secret is never exposed to the browser or frontend code.
  */
 
-import { processNotificationWorker } from "../../../../../src/services/notification-service.mjs";
+import { processNotificationWorker } from "../../../../src/services/notification-service.mjs";
 
 const handler = async () => {
   // Authorize via worker secret environment variable

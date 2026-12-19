@@ -9,9 +9,9 @@
  * Supports filtering by status, property, and search by reference/visitor.
  */
 
-import { withAdminAuth } from "../../../../src/security/middleware.mjs";
+import { withAdminAuth } from "../../../src/security/middleware.mjs";
 import { createResponse, createErrorResponse } from "../_shared/response.mjs";
-import { getInspections } from "../../../../src/services/inspection-service.mjs";
+import { getInspections } from "../../../src/services/inspection-service.mjs";
 
 const handler = async (request) => {
   // Only GET allowed

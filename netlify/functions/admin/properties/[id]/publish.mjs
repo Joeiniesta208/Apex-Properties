@@ -11,9 +11,9 @@
  * published again (returns 409).
  */
 
-import { withAdminAuth } from "../../../../src/security/middleware.mjs";
+import { withAdminAuth } from "../../../../../src/security/middleware.mjs";
 import { createResponse, createErrorResponse, parseJsonBody } from "../../../_shared/response.mjs";
-import { publishProperty } from "../../../../src/services/property-moderation.service.mjs";
+import { publishProperty } from "../../../../../src/services/property-moderation.service.mjs";
 
 const handler = async (request) => {
   // Only POST allowed

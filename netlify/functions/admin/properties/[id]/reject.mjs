@@ -11,9 +11,9 @@
  * approvalStatus becomes "rejected" and isPublished remains false.
  */
 
-import { withAdminAuth } from "../../../../src/security/middleware.mjs";
+import { withAdminAuth } from "../../../../../src/security/middleware.mjs";
 import { createResponse, createErrorResponse, parseJsonBody } from "../../../_shared/response.mjs";
-import { rejectProperty } from "../../../../src/services/property-moderation.service.mjs";
+import { rejectProperty } from "../../../../../src/services/property-moderation.service.mjs";
 
 const handler = async (request) => {
   // Only POST allowed

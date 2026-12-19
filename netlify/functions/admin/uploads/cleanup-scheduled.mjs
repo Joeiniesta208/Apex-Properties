@@ -19,7 +19,7 @@
  * no authentication header is required (Netlify handles authentication).
  */
 
-import { cleanupOrphanedUploads } from "../../../../../src/services/cloudinary-service.mjs";
+import { cleanupOrphanedUploads } from "../../../../src/services/cloudinary-service.mjs";
 
 const handler = async () => {
   try {
