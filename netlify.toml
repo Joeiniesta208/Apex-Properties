@@ -33,14 +33,12 @@
 
 # Scheduled functions for production operations
 # Notification delivery worker - runs every 5 minutes
-[[functions]]
+[functions."process-scheduled"]
   schedule = "*/5 * * * *"
-  path = "netlify/functions/admin/notifications/process-scheduled.mjs"
 
 # Cloudinary orphan cleanup - runs daily at 2 AM UTC
-[[functions]]
+[functions."cleanup-scheduled"]
   schedule = "0 2 * * *"
-  path = "netlify/functions/admin/uploads/cleanup-scheduled.mjs"
 
 [[redirects]]
   from = "/api/health"
