@@ -50,7 +50,7 @@ The `SECRETS_SCAN_OMIT_KEYS` build environment variable has been **removed** fro
 I searched all tracked repository files for the actual configured `ADMIN_BOOTSTRAP_EMAIL` value. The original committed value in `.env.example` was:
 
 ```
-ADMIN_BOOTSTRAP_EMAIL=<staging-admin@example.com>
+ADMIN_BOOTSTRAP_EMAIL=[REDACTED ADMIN EMAIL]
 ```
 
 This placeholder value was present in the initial staging deployment preparation commit (`4ee4699 chore: prepare Apex Properties for staging deployment`).
@@ -59,7 +59,7 @@ This placeholder value was present in the initial staging deployment preparation
 
 | File | Content Type | Status |
 |---|---|---|
-| `.env.example` | Environment variable template | Changed from `<staging-admin@example.com>` to `<replace-me>` in Phase 28 |
+| `.env.example` | Environment variable template | Changed from `[REDACTED ADMIN EMAIL]` to `<replace-me>` in Phase 28 |
 | `README.md` | Documentation pages | Variable names and descriptions only — no actual email values |
 | `docs/*.md` | Phase documentation | Variable references only — no real administrator email addresses |
 | `src/services/admin-auth.mjs` | Backend source code | `process.env.ADMIN_BOOTSTRAP_EMAIL` — runtime read, not a hardcoded value |
@@ -69,7 +69,7 @@ This placeholder value was present in the initial staging deployment preparation
 
 ### Confirmed: No Actual Administrator Email in Tracked Files
 
-The only occurrence of a configured administrator email in the repository was the placeholder `<staging-admin@example.com>` in the original `.env.example`. This was replaced with `<replace-me>` in Phase 28. No real customer or employee email addresses were found in any tracked files.
+The only occurrence of a configured administrator email in the repository was the placeholder `[REDACTED ADMIN EMAIL]` in the original `.env.example`. This was replaced with `<replace-me>` in Phase 28. No real customer or employee email addresses were found in any tracked files.
 
 ## 3. Remove the Actual Email Value from Documentation, Examples, and Archived Files
 
@@ -77,14 +77,14 @@ The only occurrence of a configured administrator email in the repository was th
 
 | File | Before | After | Task 3 Confirmation |
 |---|---|---|---|
-| `.env.example` line 38 | `ADMIN_BOOTSTRAP_EMAIL=<staging-admin@example.com>` | `ADMIN_BOOTSTRAP_EMAIL=<replace-me>` | ✅ Completed — neutral placeholder |
+| `.env.example` line 38 | `ADMIN_BOOTSTRAP_EMAIL=[REDACTED ADMIN EMAIL]` | `ADMIN_BOOTSTRAP_EMAIL=<replace-me>` | ✅ Completed — neutral placeholder |
 | `README.md` environment variable tables | Documents `ADMIN_BOOTSTRAP_EMAIL` as "Initial administrator email" | Same documentation, no real email values exposed | ✅ No changes needed — only variable names/descriptions |
 | `docs/*.md` across all phases | References `ADMIN_BOOTSTRAP_EMAIL` as staging/admin email | All references are to the variable name/purpose, not actual values | ✅ No changes needed |
 | `archive/legacy-seller-auth/` | No ADMIN_BOOTSTRAP_EMAIL references | N/A | ✅ No changes needed |
 
 ### Task 3 & 4 Summary
 
-- **Actual email value found**: `<staging-admin@example.com>` (original `.env.example` placeholder)
+- **Actual email value found**: `[REDACTED ADMIN EMAIL]` (original `.env.example` placeholder)
 - **Remediation**: Already completed in Phase 28 — changed to `<replace-me>` neutral placeholder
 - **No additional removals required**: All other `ADMIN_BOOTSTRAP_EMAIL` references are variable names or descriptions without secret values
 - **Backend functionality preserved**: `src/services/admin-auth.mjs` still reads `process.env.ADMIN_BOOTSTRAP_EMAIL` at runtime
@@ -153,7 +153,7 @@ The only occurrence of a configured administrator email in the repository was th
 | Phase | File | Change |
 |---|---|---|
 | Phase 27 | `site/contact.html` | Replaced `josephfrancis098@gmail.com` → `contact@apex-properties.example.com` |
-| Phase 28 | `.env.example` | Changed `ADMIN_BOOTSTRAP_EMAIL=<staging-admin@example.com>` → `<replace-me>`<br>`MONGODB_DB_NAME=apex_properties` → `MONGODB_DB_NAME=`<br>Added `AWS_LAMBDA_JS_RUNTIME=` documentation |
+| Phase 28 | `.env.example` | Changed `ADMIN_BOOTSTRAP_EMAIL=[REDACTED ADMIN EMAIL]` → `<replace-me>`<br>`MONGODB_DB_NAME=apex_properties` → `MONGODB_DB_NAME=`<br>Added `AWS_LAMBDA_JS_RUNTIME=` documentation |
 | Phase 28 | `netlify.toml` | Added `SECRETS_SCAN_OMIT_KEYS` (now removed in Phase 30) |
 | Phase 25 | 7 function files | Fixed relative import paths |
 | Phase 26 | `netlify.toml` | Converted `[[functions]]` to named-table syntax |
@@ -180,7 +180,7 @@ The only occurrence of a configured administrator email in the repository was th
 
 ### `.env.example` (confirmed state)
 
-- **`ADMIN_BOOTSTRAP_EMAIL=<replace-me>`**: Neutral placeholder (changed from `<staging-admin@example.com>` in Phase 28)
+- **`ADMIN_BOOTSTRAP_EMAIL=<replace-me>`**: Neutral placeholder (changed from `[REDACTED ADMIN EMAIL]` in Phase 28)
 - **`MONGODB_DB_NAME=`**: Empty placeholder (changed from `apex_properties` in Phase 28)
 - **`AWS_LAMBDA_JS_RUNTIME=`**: Empty placeholder with documentation (changed in Phase 28)
 

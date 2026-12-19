@@ -42,7 +42,7 @@ The scanner flagged three environment-variable names in repository files. Analys
 
 | File | Line(s) | Content | Nature |
 |---|---|---|---|
-| `.env.example` | 38 | `ADMIN_BOOTSTRAP_EMAIL=<staging-admin@example.com>` | Placeholder email — was `<staging-admin@example.com>` |
+| `.env.example` | 38 | `ADMIN_BOOTSTRAP_EMAIL=[REDACTED ADMIN EMAIL]` | Placeholder email — was `[REDACTED ADMIN EMAIL]` |
 | `README.md` | 110,133,292,370,416,428 | Documentation tables | Documents bootstrap email requirement, no actual email values |
 | `src/services/admin-auth.mjs` | 15,69,71,82 | `process.env.ADMIN_BOOTSTRAP_EMAIL` | **Confirmed usage**: reads from environment at runtime — expected pattern |
 | `scripts/check-deployment-readiness.mjs` | 88 | List of env vars | Validation script reference only |
@@ -76,12 +76,12 @@ The scanner flagged three environment-variable names in repository files. Analys
 ### `ADMIN_BOOTSTRAP_EMAIL` — Private Administrator Information
 
 - **Confirmed**: One-time provisioning credential read from `process.env.ADMIN_BOOTSTRAP_EMAIL` in `src/services/admin-auth.mjs`
-- **Previously**: `.env.example` contained `<staging-admin@example.com>` — a placeholder email address
+- **Previously**: `.env.example` contained `[REDACTED ADMIN EMAIL]` — a placeholder email address
 - **Current**: `.env.example` now contains `ADMIN_BOOTSTRAP_EMAIL=<replace-me>` — fully neutral placeholder
-- **Not a secret in repository**: The placeholder `<staging-admin@example.com>` does not correspond to any real administrator account
+- **Not a secret in repository**: The placeholder `[REDACTED ADMIN EMAIL]` does not correspond to any real administrator account
 - **Actual runtime usage**: The application reads this at runtime from Netlify environment variables or local `.env`; it is **not** baked into source code or documentation as a real value
 - **Remediation**: 
-  1. Replaced `<staging-admin@example.com>` with `<replace-me>` neutral placeholder in `.env.example`
+  1. Replaced `[REDACTED ADMIN EMAIL]` with `<replace-me>` neutral placeholder in `.env.example`
   2. No `SECRETS_SCAN_OMIT_KEYS` exclusion preferred (task instruction: "Prefer removing its actual value from repository files")
   3. Documentation examples replaced with neutral placeholders
 
@@ -196,7 +196,7 @@ After these changes, Netlify Secrets Scanning is expected to:
 
 | File | Change |
 |---|---|
-| `.env.example` | - `AWS_LAMBDA_JS_RUNTIME=` with documentation comment<br>- `MONGODB_DB_NAME=` (changed from `apex_properties` to empty placeholder)<br>- `ADMIN_BOOTSTRAP_EMAIL=<replace-me>` (changed from `<staging-admin@example.com>`) |
+| `.env.example` | - `AWS_LAMBDA_JS_RUNTIME=` with documentation comment<br>- `MONGODB_DB_NAME=` (changed from `apex_properties` to empty placeholder)<br>- `ADMIN_BOOTSTRAP_EMAIL=<replace-me>` (changed from `[REDACTED ADMIN EMAIL]`) |
 | `netlify.toml` | Added `SECRETS_SCAN_OMIT_KEYS` build configuration with narrow key exclusions |
 | `site/contact.html` | No changes (Phase 27 already remediated the only real email exposure) |
 
@@ -232,7 +232,7 @@ After these changes, Netlify Secrets Scanning is expected to:
 |---|---|---|---|
 | `AWS_LAMBDA_JS_RUNTIME` | `# Example: AWS_LAMBDA_JS_RUNTIME=nodejs24.x` + `AWS_LAMBDA_JS_RUNTIME=` | Same, with added documentation comment explaining it's set in Netlify UI/CLI/API, not in `.env` | Clarify that this is a Netlify runtime config, not a `.env` secret |
 | `MONGODB_DB_NAME` | `MONGODB_DB_NAME=apex_properties` | `MONGODB_DB_NAME=` (empty placeholder) | Database name is not a scanner-secret; empty placeholder is sufficient |
-| `ADMIN_BOOTSTRAP_EMAIL` | `ADMIN_BOOTSTRAP_EMAIL=<staging-admin@example.com>` | `ADMIN_BOOTSTRAP_EMAIL=<replace-me>` | Neutralize placeholder; no real administrator email exposed in repository |
+| `ADMIN_BOOTSTRAP_EMAIL` | `ADMIN_BOOTSTRAP_EMAIL=[REDACTED ADMIN EMAIL]` | `ADMIN_BOOTSTRAP_EMAIL=<replace-me>` | Neutralize placeholder; no real administrator email exposed in repository |
 
 ### `netlify.toml` (1 change)
 

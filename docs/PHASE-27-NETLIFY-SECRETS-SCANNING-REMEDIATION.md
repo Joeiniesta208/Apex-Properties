@@ -8,14 +8,14 @@ Netlify Secrets Scanning flagged three environment-variable names in repository 
 |---|---|---|
 | `CLOUDINARY_CLOUD_NAME` | `.env.example`, `README.md`, `netlify.toml`, docs, `archive/legacy-seller-auth/`, `site/contact.html`, tests | Configuration variable name; all repository occurrences are placeholder or documentation |
 | `AWS_LAMBDA_JS_RUNTIME` | `.env.example`, `README.md`, `netlify.toml` comments, docs, `STAGING-INFRASTRUCTURE-HANDOVER-CHECKLIST.md` | Runtime configuration name; no actual runtime value exposed |
-| `ADMIN_BOOTSTRAP_EMAIL` | `.env.example`, `README.md`, docs, `check-deployment-readiness.mjs` | Bootstrap email; placeholder value `<staging-admin@example.com>` in `.env.example` |
+| `ADMIN_BOOTSTRAP_EMAIL` | `.env.example`, `README.md`, docs, `check-deployment-readiness.mjs` | Bootstrap email; placeholder value `[REDACTED ADMIN EMAIL]` in `.env.example` |
 
 ### Actual Credential Exposure
 
 | Finding | Severity | Action |
 |---|---|---|
 | `josephfrancis098@gmail.com` in `site/contact.html` line 79 | **HIGH** — Real personal email in public frontend HTML | Replace with generic contact address ✅ |
-| `.env.example` values | **NONE** — All are placeholders (`=`, `<staging-admin@example.com>`) | No change needed |
+| `.env.example` values | **NONE** — All are placeholders (`=`, `[REDACTED ADMIN EMAIL]`) | No change needed |
 | `README.md` environment variable tables | **NONE** — Variable names and descriptions only, no secret values | No change needed |
 | `netlify.toml` | **NONE** — Comments only, `runtime` key removed per Phase 22 | No change needed |
 | `archive/legacy-seller-auth/` | **NONE** — Archived HTML/JS, no environment variable values | No change needed |
@@ -25,7 +25,7 @@ Netlify Secrets Scanning flagged three environment-variable names in repository 
 
 | File/Location | Variable | Nature |
 |---|---|---|
-| `.env.example` | `CLOUDINARY_CLOUD_NAME=`, `AWS_LAMBDA_JS_RUNTIME=`, `ADMIN_BOOTSTRAP_EMAIL=<staging-admin@example.com>` | Empty placeholders; never actual secrets |
+| `.env.example` | `CLOUDINARY_CLOUD_NAME=`, `AWS_LAMBDA_JS_RUNTIME=`, `ADMIN_BOOTSTRAP_EMAIL=[REDACTED ADMIN EMAIL]` | Empty placeholders; never actual secrets |
 | `README.md` | All environment variable tables | Names and descriptions only; no values exposed |
 | `netlify.toml` | `[functions.aws_lambda]` comments | Documentation of runtime control mechanism |
 | `archive/legacy-seller-auth/create.html`, `login.html`, `login.js` | No env var exposure | Archived frontend code for discontinued feature |
@@ -93,7 +93,7 @@ All other flagged variable occurrences are placeholder names or configuration do
 
 2. **`AWS_LAMBDA_JS_RUNTIME` is a runtime configuration value, not a secret**. It controls the Node.js version for Netlify serverless functions. The value `nodejs24.x` is referenced in documentation and `.env.example` as an empty placeholder. No actual runtime configuration value was exposed.
 
-3. **`ADMIN_BOOTSTRAP_EMAIL` is a one-time provisioning credential**. It is used once to create the initial administrator account and can be removed afterward. The `.env.example` value `<staging-admin@example.com>` is a placeholder. The actual email is read from environment at runtime via `process.env.ADMIN_BOOTSTRAP_EMAIL` in `src/services/admin-auth.mjs`.
+3. **`ADMIN_BOOTSTRAP_EMAIL` is a one-time provisioning credential**. It is used once to create the initial administrator account and can be removed afterward. The `.env.example` value `[REDACTED ADMIN EMAIL]` is a placeholder. The actual email is read from environment at runtime via `process.env.ADMIN_BOOTSTRAP_EMAIL` in `src/services/admin-auth.mjs`.
 
 4. **Netlify Secrets Scanning should not be disabled globally** or have broad path exclusions. The remediation approach was to identify and fix actual exposures (the `josephfrancis098@gmail.com` email) while leaving placeholder/documentation values intact.
 
