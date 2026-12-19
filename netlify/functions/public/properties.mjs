@@ -10,7 +10,7 @@
  */
 
 import { createResponse, createErrorResponse } from "../_shared/response.mjs";
-import { getPublishedProperties } from "../../../../src/services/property-moderation.service.mjs";
+import { getPublishedProperties } from "../../../src/services/property-moderation.service.mjs";
 
 const handler = async (request) => {
   // Only GET allowed

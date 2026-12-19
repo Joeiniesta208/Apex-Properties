@@ -662,16 +662,6 @@ export async function processNotificationWorker(params = {}) {
 
 export {
   OUTBOX_COLLECTION,
-  queuePropertySubmissionAck,
-  queueInspectionRequestAck,
-  queueInspectionConfirmed,
-  queueInspectionRescheduled,
-  queueInspectionCancelled,
-  queueEnquiryAck,
-  queueAdminNewProperty,
-  queueAdminNewInspection,
-  queueAdminNewEnquiry,
-  processNotificationWorker,
   getNotificationStatus,
   APP_NAME
 };

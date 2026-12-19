@@ -1,5 +1,5 @@
 import { logoutCurrentSession } from "../../../src/services/admin-auth.mjs";
-import { clearSessionCookie, clearCsrfCookie } from "../../../src/security/session.mjs";
+import { clearSessionCookie } from "../../../src/security/session.mjs";
 import { clearCsrfCookie as clearCsrfCookieMiddleware } from "../../../src/security/middleware.mjs";
 import { createResponse, createErrorResponse } from "../_shared/response.mjs";
 

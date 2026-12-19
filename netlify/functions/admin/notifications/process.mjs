@@ -11,7 +11,7 @@
  * an admin UI endpoint).
  */
 
-import { createResponse, createErrorResponse, parseJsonBody } from "../../../_shared/response.mjs";
+import { createResponse, createErrorResponse, parseJsonBody } from "../../_shared/response.mjs";
 import { processNotificationWorker } from "../../../../src/services/notification-service.mjs";
 
 const handler = async (request) => {

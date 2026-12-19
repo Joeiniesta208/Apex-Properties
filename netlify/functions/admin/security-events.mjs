@@ -14,9 +14,9 @@
  * already hashed before storage.
  */
 
-import { withAdminAuth } from "../../../../../src/security/middleware.mjs";
-import { createResponse, createErrorResponse } from "../../../_shared/response.mjs";
-import { getDb } from "../../../../../src/database/connection.mjs";
+import { withAdminAuth } from "../../../src/security/middleware.mjs";
+import { createResponse, createErrorResponse } from "../_shared/response.mjs";
+import { getDb } from "../../../src/database/connection.mjs";
 
 const SECURITY_EVENTS_COLLECTION = "security_events";
 

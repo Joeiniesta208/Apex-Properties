@@ -11,9 +11,9 @@
  * indicators only.
  */
 
-import { withAdminAuth } from "../../../../../src/security/middleware.mjs";
+import { withAdminAuth } from "../../../src/security/middleware.mjs";
 import { createResponse, createErrorResponse } from "../_shared/response.mjs";
-import { getDb, isDbConnected } from "../../../../../src/database/connection.mjs";
+import { getDb, isDbConnected } from "../../../src/database/connection.mjs";
 
 const PROPERTIES_COLLECTION = "properties";
 const NOTIFICATION_OUTBOX_COLLECTION = "notification_outbox";

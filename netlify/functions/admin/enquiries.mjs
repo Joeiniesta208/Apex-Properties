@@ -10,9 +10,9 @@
  * and search by reference/customer/email/phone/property.
  */
 
-import { withAdminAuth } from "../../../../src/security/middleware.mjs";
+import { withAdminAuth } from "../../../src/security/middleware.mjs";
 import { createResponse, createErrorResponse } from "../_shared/response.mjs";
-import { getEnquiries } from "../../../../src/services/enquiry-service.mjs";
+import { getEnquiries } from "../../../src/services/enquiry-service.mjs";
 
 const handler = async (request) => {
   // Only GET allowed

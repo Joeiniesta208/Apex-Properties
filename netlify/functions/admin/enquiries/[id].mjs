@@ -7,9 +7,9 @@
  * Requires an active administrator session and trusted Origin.
  */
 
-import { withAdminAuth } from "../../../../../src/security/middleware.mjs";
-import { createResponse, createErrorResponse } from "../../../_shared/response.mjs";
-import { getEnquiryById } from "../../../../../src/services/enquiry-service.mjs";
+import { withAdminAuth } from "../../../../src/security/middleware.mjs";
+import { createResponse, createErrorResponse } from "../../_shared/response.mjs";
+import { getEnquiryById } from "../../../../src/services/enquiry-service.mjs";
 
 const handler = async (request) => {
   // Only GET allowed
