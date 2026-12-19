@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pending Properties | Apex Properties Admin</title>
+  <link rel="stylesheet" href="./assets/css/pending.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">AP</span>
+      <span>APEX <small>PROPERTIES</small></span>
+    </a>
+
+    <div class="sidebar-label">MAIN MENU</div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html">
+        <i class="fas fa-th-large"></i> Dashboard
+      </a>
+
+      <a href="pending.html" class="active">
+        <i class="fas fa-clock"></i> Pending Properties
+        <span class="nav-count" id="sidebarCount">0</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="../index.html">
+        <i class="fas fa-globe"></i> Visit Website
+      </a>
+      <button id="logoutBtn">
+        <i class="fas fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div>
+          <span class="breadcrumb">ADMIN / PROPERTIES</span>
+          <h2>Pending Properties</h2>
+        </div>
+      </div>
+
+      <div class="admin-profile">
+        <div class="admin-avatar">A</div>
+        <div>
+          <strong>Administrator</strong>
+          <small>Property Management</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-content">
+
+      <div class="welcome-section">
+        <div>
+          <span class="eyebrow">LISTING MANAGEMENT</span>
+          <h1>Review Property Submissions</h1>
+          <p>Review, inspect and manage properties submitted by sellers before publication.</p>
+        </div>
+
+        <button class="refresh-btn" id="refreshBtn">
+          <i class="fas fa-rotate"></i> Refresh
+        </button>
+      </div>
+
+      <!-- STATISTICS -->
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon pending-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div>
+            <span>Pending Review</span>
+            <h2 id="pendingTotal">0</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon approved-icon">
+            <i class="fas fa-check"></i>
+          </div>
+          <div>
+            <span>Approved</span>
+            <h2 id="approvedTotal">0</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon rejected-icon">
+            <i class="fas fa-xmark"></i>
+          </div>
+          <div>
+            <span>Rejected</span>
+            <h2 id="rejectedTotal">0</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon total-icon">
+            <i class="fas fa-building"></i>
+          </div>
+          <div>
+            <span>Total Submissions</span>
+            <h2 id="allTotal">0</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTERS -->
+
+      <section class="listing-container">
+
+        <div class="listing-header">
+          <div>
+            <h2>Property Submissions</h2>
+            <p>Examine submitted listings and make your decision.</p>
+          </div>
+
+          <span class="pending-label">
+            <i class="fas fa-circle"></i> Awaiting review
+          </span>
+        </div>
+
+        <div class="filters">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="search" id="searchInput"
+              placeholder="Search property, seller or location...">
+          </div>
+
+          <select id="stateFilter">
+            <option value="">All Nigerian States</option>
+          </select>
+
+          <select id="typeFilter">
+            <option value="">All Property Types</option>
+            <option value="house">House</option>
+            <option value="apartment">Apartment</option>
+            <option value="duplex">Duplex</option>
+            <option value="land">Land</option>
+            <option value="commercial">Commercial</option>
+            <option value="bungalow">Bungalow</option>
+            <option value="penthouse">Penthouse</option>
+            <option value="terrace">Terrace</option>
+            <option value="warehouse">Warehouse</option>
+          </select>
+
+          <select id="purposeFilter">
+            <option value="">Sale & Rent</option>
+            <option value="sale">For Sale</option>
+            <option value="rent">For Rent</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>PROPERTY</th>
+                <th>SELLER</th>
+                <th>LOCATION</th>
+                <th>PRICE</th>
+                <th>SUBMITTED</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="pendingTable">
+            </tbody>
+          </table>
+        </div>
+
+        <div class="loading-state" id="loadingState">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Loading pending properties...</p>
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <i class="fas fa-house-circle-check"></i>
+          <h3>No Pending Properties</h3>
+          <p>There are currently no property submissions awaiting review.</p>
+        </div>
+
+        <div class="error-state" id="errorState" hidden>
+          <h3>Unable to load listings</h3>
+          <p id="errorMessage">Please try again.</p>
+          <button class="primary-btn" id="retryBtn">Try Again</button>
+        </div>
+
+        <div class="table-footer">
+          <span id="showingCount">Showing 0 properties</span>
+          <div id="pagination"></div>
+        </div>
+
+      </section>
+    </section>
+  </main>
+</div>
+
+<!-- PROPERTY DETAILS MODAL -->
+
+<div class="modal-overlay" id="detailsModal" hidden>
+  <div class="details-modal">
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">PROPERTY INSPECTION</span>
+        <h2>Property Details</h2>
+      </div>
+      <button class="close-modal" data-close="detailsModal">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div id="detailsContent"></div>
+
+    <div class="modal-actions" id="detailsActions">
+      <button class="reject-btn" id="modalReject">
+        <i class="fas fa-times"></i> Reject
+      </button>
+      <button class="approve-btn" id="modalApprove">
+        <i class="fas fa-check"></i> Approve Property
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- REJECTION MODAL -->
+
+<div class="modal-overlay" id="rejectModal" hidden>
+  <div class="decision-modal">
+    <button class="close-modal" data-close="rejectModal">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <div class="decision-icon">
+      <i class="fas fa-triangle-exclamation"></i>
+    </div>
+
+    <h2>Reject Property</h2>
+    <p>Please provide a reason for rejecting this property. The reason can be shared with the seller.</p>
+
+    <label for="rejectionReason">REASON FOR REJECTION</label>
+    <textarea id="rejectionReason"
+      placeholder="Explain why this property cannot be approved..."
+      rows="5" maxlength="1000"></textarea>
+
+    <div class="modal-actions">
+      <button class="cancel-btn" data-close="rejectModal">Cancel</button>
+      <button class="reject-btn" id="confirmReject">Confirm Rejection</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="./assets/js/pending.js"></script>
+</body>
+</html>

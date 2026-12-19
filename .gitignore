@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Netlify
+.netlify/
+playwright-report/
+play-results/
+
+# Coverage
+coverage/
+
+# OS temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*.swo
+~*
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace

@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX PROPERTIES | Admin Dashboard</title>
+    <link rel="stylesheet" href="./assets/css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">AP</div>
+            <div>
+                <h2>APEX<span>PROPERTIES</span></h2>
+                <small>ADMINISTRATION</small>
+            </div>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="side-nav">
+            <button class="nav-item active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="nav-item" data-page="pending">
+                <span>◷</span> Pending Listings
+                <b id="pendingBadge">0</b>
+            </button>
+
+            <button class="nav-item" data-page="approved">
+                <span>✓</span> Approved Listings
+            </button>
+
+            <button class="nav-item" data-page="rejected">
+                <span>✕</span> Rejected Listings
+            </button>
+
+            <button class="nav-item" data-page="all">
+                <span>⌂</span> All Properties
+            </button>
+        </nav>
+
+        <div class="menu-heading">OPERATIONS</div>
+
+        <nav class="side-nav">
+            <button class="nav-item" data-page="inspections">
+                <span>▣</span> Inspections
+            </button>
+
+            <button class="nav-item" data-page="messages">
+                <span>✉</span> Enquiries
+            </button>
+
+            <button class="nav-item" data-page="contacts">
+                <span>☎</span> Company Contacts
+            </button>
+
+            <button class="nav-item" data-page="notifications">
+                <span>📧</span> Notifications
+            </button>
+
+            <button class="nav-item" data-page="operations">
+                <span>⚙</span> System Operations
+            </button>
+
+            <button class="nav-item" data-page="settings">
+                <span>⚙</span> Settings
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-user">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Super Admin</small>
+                </div>
+            </div>
+
+            <button class="logout" id="logoutBtn">↪ Sign Out</button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <div class="top-left">
+                <button class="mobile-menu" id="mobileMenu">☰</button>
+
+                <div>
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                    <p id="pageDescription">Manage your real estate platform.</p>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button class="notification" aria-label="Notifications">♧</button>
+
+                <div class="top-user">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <span>ADMIN CONTROL CENTRE</span>
+                    <h2>Welcome back, Administrator.</h2>
+                    <p>Here is an overview of your property management activities.</p>
+                </div>
+                <div class="welcome-icon">⌂</div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Properties</span>
+                        <div class="stat-icon blue">⌂</div>
+                    </div>
+                    <h2 id="totalCount">0</h2>
+                    <small>All submitted properties</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending Approval</span>
+                        <div class="stat-icon orange">◷</div>
+                    </div>
+                    <h2 id="pendingCount">0</h2>
+                    <small>Awaiting review</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Approved Listings</span>
+                        <div class="stat-icon green">✓</div>
+                    </div>
+                    <h2 id="approvedCount">0</h2>
+                    <small>Approved for publication</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Rejected Listings</span>
+                        <div class="stat-icon red">✕</div>
+                    </div>
+                    <h2 id="rejectedCount">0</h2>
+                    <small>Rejected submissions</small>
+                </div>
+
+            </div>
+
+
+            <!-- RECENT LISTINGS -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Property Submissions</h3>
+                        <p>Latest properties submitted by sellers.</p>
+                    </div>
+                    <button class="outline-btn" data-goto="pending">View Pending →</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PROPERTY</th>
+                                <th>SELLER</th>
+                                <th>LOCATION</th>
+                                <th>PRICE</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="quick-grid">
+                <button data-goto="pending">
+                    <span>◷</span>
+                    <strong>Review Submissions</strong>
+                    <small>Check newly submitted properties.</small>
+                </button>
+
+                <button data-goto="inspections">
+                    <span>▣</span>
+                    <strong>Inspection Requests</strong>
+                    <small>Manage customer appointments.</small>
+                </button>
+
+                <button data-goto="contacts">
+                    <span>☎</span>
+                    <strong>Company Contacts</strong>
+                    <small>Manage your listing contact details.</small>
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- PROPERTY MANAGEMENT PAGE -->
+        <section class="page" id="propertyPage">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="listingHeading">Pending Property Listings</h3>
+                        <p>Review and manage submitted properties.</p>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <input type="search" id="propertySearch" placeholder="Search property, seller or location...">
+
+                    <select id="statusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PROPERTY</th>
+                                <th>SELLER</th>
+                                <th>PROPERTY TYPE</th>
+                                <th>LOCATION</th>
+                                <th>PRICE</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="propertyTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- INSPECTIONS -->
+        <section class="page" id="inspections">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Property Inspection Requests</h3>
+                        <p>Manage customers requesting property visits.</p>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-toolbar" style="margin-bottom: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: end;">
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="inspectionStatusFilter">Status:</label>
+                        <select id="inspectionStatusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="rescheduled">Rescheduled</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="inspectionSearch">Search:</label>
+                        <input type="text" id="inspectionSearch" placeholder="Reference, visitor, email...">
+                    </div>
+                    <button type="button" id="inspectionRefreshBtn" class="gold-button" style="padding: 0.4rem 1rem; font-size: 11px;">Refresh</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>REFERENCE</th>
+                                <th>PROPERTY</th>
+                                <th>VISITOR</th>
+                                <th>EMAIL</th>
+                                <th>PHONE</th>
+                                <th>PREFERRED (WAT)</th>
+                                <th>CONFIRMED (WAT)</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inspectionTable"></tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-controls" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                    <div id="inspectionPageInfo">Page <span id="inspectionCurrentPage">1</span> of <span id="inspectionTotalPages">1</span></div>
+                    <div>
+                        <button type="button" id="inspectionPrevBtn" disabled>Previous</button>
+                        <button type="button" id="inspectionNextBtn" disabled>Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INSPECTION DETAIL MODAL -->
+        <div class="modal-overlay" id="inspectionDetailModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <div>
+                        <h2>Inspection Details</h2>
+                        <p>Full request information and history.</p>
+                    </div>
+                    <button class="modal-close" id="closeInspectionDetail">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="currentInspectionId">
+                    <div id="inspectionDetails"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-close">Close</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ENQUIRIES -->
+        <section class="page" id="messages">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Customer Enquiries</h3>
+                        <p>Messages received through your website.</p>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-toolbar" style="margin-bottom: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: end;">
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="enquiryStatusFilter">Status:</label>
+                        <select id="enquiryStatusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="new">New</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="awaiting_customer">Awaiting Customer</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="closed">Closed</option>
+                            <option value="spam">Spam</option>
+                        </select>
+                    </div>
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="enquiryCategoryFilter">Category:</label>
+                        <select id="enquiryCategoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="General enquiry">General enquiry</option>
+                            <option value="Buying a property">Buying a property</option>
+                            <option value="Renting a property">Renting a property</option>
+                            <option value="Selling a property">Selling a property</option>
+                            <option value="Listing a property">Listing a property</option>
+                            <option value="Property management">Property management</option>
+                            <option value="Partnership">Partnership</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="enquiryPriorityFilter">Priority:</label>
+                        <select id="enquiryPriorityFilter">
+                            <option value="">All Priorities</option>
+                            <option value="low">Low</option>
+                            <option value="normal">Normal</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="enquirySearch">Search:</label>
+                        <input type="text" id="enquirySearch" placeholder="Reference, customer, email...">
+                    </div>
+                    <button type="button" id="enquiryRefreshBtn" class="gold-button" style="padding: 0.4rem 1rem; font-size: 11px;">Refresh</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>REFERENCE</th>
+                                <th>CUSTOMER</th>
+                                <th>EMAIL</th>
+                                <th>PHONE</th>
+                                <th>CATEGORY</th>
+                                <th>PROPERTY</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                                <th>PRIORITY</th>
+                                <th>ASSIGNED TO</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messageTable"></tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-controls" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                    <div id="enquiryPageInfo">Page <span id="enquiryCurrentPage">1</span> of <span id="enquiryTotalPages">1</span></div>
+                    <div>
+                        <button type="button" id="enquiryPrevBtn" disabled>Previous</button>
+                        <button type="button" id="enquiryNextBtn" disabled>Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENQUIRY DETAIL MODAL -->
+        <div class="modal-overlay" id="enquiryDetailModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <div>
+                        <h2>Enquiry Details</h2>
+                        <p>Full enquiry information and history.</p>
+                    </div>
+                    <button class="modal-close" id="closeEnquiryDetail">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="currentEnquiryId">
+                    <div id="enquiryDetails"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-close">Close</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- COMPANY CONTACTS -->
+        <section class="page" id="contacts">
+            <div class="panel contact-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Company Contact Information</h3>
+                        <p>These details can be attached to approved property listings.</p>
+                    </div>
+                </div>
+
+                <form id="contactSettings">
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Company Name</label>
+                            <input name="companyName" id="companyName" placeholder="EstatePrime">
+                        </div>
+
+                        <div class="field">
+                            <label>Official Phone Number</label>
+                            <input name="phone" id="companyPhone" placeholder="+234...">
+                        </div>
+
+                        <div class="field">
+                            <label>WhatsApp Number</label>
+                            <input name="whatsapp" id="companyWhatsApp" placeholder="+234...">
+                        </div>
+
+                        <div class="field">
+                            <label>Company Email</label>
+                            <input name="email" id="companyEmail" type="email" placeholder="info@example.com">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">Save Company Contacts</button>
+
+                </form>
+            </div>
+        </section>
+
+
+        <!-- NOTIFICATIONS -->
+        <section class="page" id="notifications">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Notification Delivery Status</h3>
+                        <p>Monitor and manage transactional email notifications.</p>
+                    </div>
+                </div>
+
+                <!-- Stats overview -->
+                <div class="stats-grid" style="margin-bottom: 1.5rem;">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total</span>
+                            <div class="stat-icon blue">📧</div>
+                        </div>
+                        <h2 id="notifTotalCount">0</h2>
+                        <small>All notifications</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending</span>
+                            <div class="stat-icon orange">⏳</div>
+                        </div>
+                        <h2 id="notifPendingCount">0</h2>
+                        <small>Awaiting delivery</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Delivered</span>
+                            <div class="stat-icon green">✓</div>
+                        </div>
+                        <h2 id="notifSentCount">0</h2>
+                        <small>Successfully sent</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Failed</span>
+                            <div class="stat-icon red">✕</div>
+                        </div>
+                        <h2 id="notifFailedCount">0</h2>
+                        <small>Delivery failed</small>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-toolbar" style="margin-bottom: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: end;">
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="notifStatusFilter">Status:</label>
+                        <select id="notifStatusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="queued">Queued</option>
+                            <option value="sent">Sent</option>
+                            <option value="failed">Failed</option>
+                            <option value="retry_pending">Retry Pending</option>
+                            <option value="permanently_failed">Permanently Failed</option>
+                        </select>
+                    </div>
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="notifEventFilter">Event Type:</label>
+                        <select id="notifEventFilter">
+                            <option value="">All Events</option>
+                            <option value="property_submission_ack">Property Submission</option>
+                            <option value="inspection_request_ack">Inspection Request</option>
+                            <option value="inspection_confirmed">Inspection Confirmed</option>
+                            <option value="inspection_rescheduled">Inspection Rescheduled</option>
+                            <option value="inspection_cancelled">Inspection Cancelled</option>
+                            <option value="enquiry_ack">Enquiry Received</option>
+                            <option value="admin_new_property">New Property (Admin)</option>
+                            <option value="admin_new_inspection">New Inspection (Admin)</option>
+                            <option value="admin_new_enquiry">New Enquiry (Admin)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="notifSearch">Search:</label>
+                        <input type="text" id="notifSearch" placeholder="Reference, recipient...">
+                    </div>
+                    <button type="button" id="notifRefreshBtn" class="gold-button" style="padding: 0.4rem 1rem; font-size: 11px;">Refresh</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>REFERENCE</th>
+                                <th>EVENT TYPE</th>
+                                <th>RECIPIENT</th>
+                                <th>STATUS</th>
+                                <th>ATTEMPTS</th>
+                                <th>CREATED</th>
+                                <th>LAST ATTEMPT</th>
+                                <th>NEXT RETRY</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notificationTable"></tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-controls" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                    <div id="notifPageInfo">Page <span id="notifCurrentPage">1</span> of <span id="notifTotalPages">1</span></div>
+                    <div>
+                        <button type="button" id="notifPrevBtn" disabled>Previous</button>
+                        <button type="button" id="notifNextBtn" disabled>Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTIFICATION DETAIL MODAL -->
+        <div class="modal-overlay" id="notificationDetailModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <div>
+                        <h2>Notification Details</h2>
+                        <p>Delivery information and history.</p>
+                    </div>
+                    <button class="modal-close" id="closeNotificationDetail">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="currentNotificationId">
+                    <div id="notificationDetails"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="retryNotificationBtn" class="primary-btn" style="display: none;">Retry Notification</button>
+                    <button type="button" class="modal-close">Close</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SYSTEM OPERATIONS -->
+        <section class="page" id="operations">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>System Operations</h3>
+                        <p>Monitor system health, notification delivery, and maintenance tasks.</p>
+                    </div>
+                </div>
+
+                <!-- Health overview -->
+                <div class="stats-grid" style="margin-bottom: 1.5rem;">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Database</span>
+                            <div class="stat-icon blue">🗄️</div>
+                        </div>
+                        <h2 id="opDbStatus">-</h2>
+                        <small>MongoDB connectivity</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Notifications</span>
+                            <div class="stat-icon green">📧</div>
+                        </div>
+                        <h2 id="opNotifTotal">0</h2>
+                        <small>Total in outbox</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending</span>
+                            <div class="stat-icon orange">⏳</div>
+                        </div>
+                        <h2 id="opNotifPending">0</h2>
+                        <small>Awaiting delivery</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Failed</span>
+                            <div class="stat-icon red">✕</div>
+                        </div>
+                        <h2 id="opNotifFailed">0</h2>
+                        <small>Delivery failed</small>
+                    </div>
+                </div>
+
+                <!-- Worker status -->
+                <div class="filter-toolbar" style="margin-bottom: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: end;">
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label>Worker Status:</label>
+                        <span id="opWorkerStatus" class="status pending">Unknown</span>
+                    </div>
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label>Last Run:</label>
+                        <span id="opLastRun">-</span>
+                    </div>
+                    <button type="button" id="opRefreshHealthBtn" class="gold-button" style="padding: 0.4rem 1rem; font-size: 11px;">Refresh Health</button>
+                </div>
+
+                <!-- Health details -->
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Status</th>
+                                <th>Last Checked</th>
+                            </tr>
+                        </thead>
+                        <tbody id="opHealthTable"></tbody>
+                    </table>
+                </div>
+
+                <!-- Security events -->
+                <div class="filter-toolbar" style="margin-top: 2rem; margin-bottom: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: end;">
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label>Recent Security Events:</label>
+                        <span id="opSecurityCount">-</span>
+                    </div>
+                    <button type="button" id="opRefreshSecurityBtn" class="gold-button" style="padding: 0.4rem 1rem; font-size: 11px;">Refresh Security Events</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event Type</th>
+                                <th>Action</th>
+                                <th>IP (hashed)</th>
+                                <th>When</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="opSecurityTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="settings">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Dashboard Settings</h3>
+                        <p>Manage administrative preferences.</p>
+                    </div>
+                </div>
+                <p class="settings-note">
+                    Account authentication, administrator permissions and audit logs
+                    will be configured through the secure backend integration.
+                </p>
+            </div>
+        </section>
+
+
+        <footer>
+            © 2026 APEX PROPERTIES. All rights reserved.
+        </footer>
+
+    </main>
+</div>
+
+
+<!-- PROPERTY REVIEW MODAL -->
+<div class="modal-overlay" id="propertyModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h2>Property Review</h2>
+                <p>Review and manage property submission.</p>
+            </div>
+            <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+
+        <form id="propertyEditForm">
+
+            <input type="hidden" id="editId">
+
+            <div class="property-gallery" id="propertyGallery"></div>
+
+            <h3 class="form-section-title">Property Information</h3>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Property Title</label>
+                    <input id="editTitle" required>
+                </div>
+
+                <div class="field">
+                    <label>Property Type</label>
+                    <select id="editType">
+                        <option>Duplex</option>
+                        <option>Apartment</option>
+                        <option>Bungalow</option>
+                        <option>Land</option>
+                        <option>Commercial Property</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Price (₦)</label>
+                    <input type="number" id="editPrice" required min="1">
+                </div>
+
+                <div class="field">
+                    <label>Location</label>
+                    <input id="editLocation" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Property Description</label>
+                <textarea id="editDescription" rows="4"></textarea>
+            </div>
+
+            <h3 class="form-section-title">Seller Information</h3>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Seller Name</label>
+                    <input id="editSeller">
+                </div>
+
+                <div class="field">
+                    <label>Seller Phone</label>
+                    <input id="editSellerPhone">
+                </div>
+
+                <div class="field">
+                    <label>Seller Email</label>
+                    <input id="editSellerEmail">
+                </div>
+            </div>
+
+            <h3 class="form-section-title">Company Contact Details</h3>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Company Phone</label>
+                    <input id="editCompanyPhone">
+                </div>
+
+                <div class="field">
+                    <label>Company WhatsApp</label>
+                    <input id="editCompanyWhatsApp">
+                </div>
+
+                <div class="field">
+                    <label>Company Email</label>
+                    <input id="editCompanyEmail">
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Rejection Reason (required when rejecting)</label>
+                <textarea id="rejectionReason" rows="2" placeholder="Explain why this listing is being rejected..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="reject-btn" id="rejectBtn">Reject Listing</button>
+                <button type="button" class="save-btn" id="saveBtn">Save Changes</button>
+                <button type="button" class="approve-btn" id="approveBtn">Approve & Publish</button>
+                <button type="button" class="publish-btn" id="publishBtn">Publish Property</button>
+                <button type="button" class="unpublish-btn" id="unpublishBtn">Unpublish Property</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="./assets/js/admin.js"></script>
+</body>
+</html>

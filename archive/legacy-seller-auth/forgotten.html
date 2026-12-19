@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Forgot Password | Apex Properties Estate</title>
+
+    <link rel="stylesheet" href="/forgotten.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="header">
+    <a href="index.html" class="brand">
+        <span class="brand-icon">AP</span>
+        <span>
+            <strong>APEX</strong>
+            <small>PROPERTIES ESTATE</small>
+        </span>
+    </a>
+
+    <a href="login.html" class="back-login">← Back to Login</a>
+</header>
+
+<main class="forgot-container">
+
+    <section class="forgot-visual">
+        <div class="overlay"></div>
+
+        <div class="visual-content">
+            <span class="eyebrow">APEX PROPERTIES ESTATE</span>
+
+            <h1>Your Journey<br>Back Starts<br><em>Here.</em></h1>
+
+            <p>
+                We understand that passwords can sometimes be forgotten.
+                Let us help you securely regain access to your seller account.
+            </p>
+
+            <div class="visual-bottom">
+                <span></span>
+                <p>Trust. Excellence. Exceptional Properties.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="forgot-form-section">
+
+        <div class="form-wrapper">
+
+            <div class="mobile-brand">
+                <span class="brand-icon">A</span>
+                <strong>APEX PROPERTIES ESTATE</strong>
+            </div>
+
+            <div class="lock-icon">🔐</div>
+
+            <span class="form-label">ACCOUNT RECOVERY</span>
+
+            <h2>Forgot Password?</h2>
+
+            <p class="description">
+                Don't worry. Enter the email address associated with
+                your seller account and we'll send you instructions
+                to reset your password.
+            </p>
+
+            <div id="message" class="message" role="status" aria-live="polite"></div>
+
+            <form id="forgotForm">
+
+                <div class="form-group">
+                    <label for="email">Registered Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your registered email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="resetButton">
+                    <span id="buttonText">Send Reset Link</span>
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="back-link">
+                Remembered your password?
+                <a href="login.html">Back to Login</a>
+            </div>
+
+            <div class="security-note">
+                🔒 Your account recovery is securely protected.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Apex Properties Estate. All Rights Reserved.
+</footer>
+
+<script src="forgot-password.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" property details page. Inspect premium properties with Apex Properties. Schedule a viewing today.">
+  <title>Property Details | Apex Properties</title>
+  <link rel="stylesheet" href="./assets/css/properties.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="brand">
+    <span class="brand-icon">AP</span>
+    <span>APEX <small>PROPERTIES</small></span>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="properties.html">Properties</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="list.html" class="nav-submit">List Your Property</a>
+  </nav>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+    <i class="fas fa-bars"></i>
+  </button>
+</header>
+
+<main>
+
+  <!-- PROPERTY DETAIL -->
+  <section class="property-detail-section" id="propertyDetail">
+    <div class="container">
+
+      <!-- Back to listings -->
+      <a href="properties.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to Properties
+      </a>
+
+      <div class="property-detail-grid">
+
+        <!-- Property Images -->
+        <div class="property-images">
+          <div class="main-image" id="mainImage">
+            <img src="assets/property-placeholder.jpg" alt="Property" id="detailMainImg">
+          </div>
+          <div class="thumbnail-list" id="thumbnailList"></div>
+        </div>
+
+        <!-- Property Info -->
+        <div class="property-info">
+          <div class="property-header">
+            <span class="property-badge" id="detailBadge">For Sale</span>
+            <h1 id="detailTitle">Premium Property</h1>
+            <p class="property-location" id="detailLocation">
+              <i class="fas fa-location-dot"></i>
+              <span id="detailLocationText">Nigeria</span>
+            </p>
+          </div>
+
+          <div class="property-price" id="detailPrice">
+            <span id="detailPriceValue">Price on request</span>
+          </div>
+
+          <div class="property-features">
+            <div class="feature-item">
+              <i class="fas fa-bed"></i>
+              <span id="detailBedrooms">--</span> Bedrooms
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-bath"></i>
+              <span id="detailBathrooms">--</span> Bathrooms
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-ruler-combined"></i>
+              <span id="detailArea">--</span> sqm
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-tag"></i>
+              <span id="detailType">Property</span>
+            </div>
+          </div>
+
+          <div class="property-description">
+            <h3>Description</h3>
+            <p id="detailDescription">Property description will appear here.</p>
+          </div>
+
+          <div class="property-amenities">
+            <h3>Amenities</h3>
+            <div id="detailAmenities"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Inspection Request Form -->
+      <section class="inspection-request-section" id="inspectionSection">
+        <div class="container">
+          <h2>Schedule a Viewing</h3>
+          <p>Request an inspection for this property. An administrator will confirm your appointment.</p>
+
+          <form id="inspectionForm" novalidate>
+            <input type="hidden" id="inspectionPropertyId">
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="inspectionName">Full Name <span class="required">*</span></label>
+                <input type="text" id="inspectionName" placeholder="Enter your full name" required>
+                <span class="field-error" id="inspectionNameError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="inspectionEmail">Email Address <span class="required">*</span></label>
+                <input type="email" id="inspectionEmail" placeholder="you@example.com" required>
+                <span class="field-error" id="inspectionEmailError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="inspectionPhone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="inspectionPhone" placeholder="08012345678 or +2348012345678" required>
+                <span class="field-error" id="inspectionPhoneError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="inspectionDate">Preferred Date <span class="required">*</span></label>
+                <input type="date" id="inspectionDate" required>
+                <span class="field-error" id="inspectionDateError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="inspectionTime">Preferred Time <span class="required">*</span></label>
+                <input type="time" id="inspectionTime" required>
+                <span class="field-error" id="inspectionTimeError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="inspectionAltDate">Alternative Date</label>
+                <input type="date" id="inspectionAltDate">
+                <span class="field-error" id="inspectionAltDateError"></span>
+              </div>
+
+              <div class="form-field full-width">
+                <label for="inspectionMessage">Message</label>
+                <textarea id="inspectionMessage" rows="3" placeholder="Any additional information..."></textarea>
+                <span class="field-error" id="inspectionMessageError"></span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="inspectionSubmitBtn" class="gold-button">
+                <i class="fas fa-calendar-check"></i> Request Inspection
+              </button>
+              <button type="button" id="inspectionResetBtn" class="reset-button">Clear</button>
+            </div>
+
+            <div id="inspectionFormStatus" class="form-status"></div>
+            <div id="inspectionSuccess" class="success-message" style="display: none;">
+              <div class="success-content">
+                <i class="fas fa-check-circle"></i>
+                <h3>Inspection Request Received</h3>
+                <p><strong>Reference:</strong> <span id="successReference"></span></p>
+                <p>Your inspection request has been submitted and is awaiting administrator confirmation. You will be notified once your appointment is confirmed.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">A</span>
+        <span>APEX <small>PROPERTIES</small></span>
+      </a>
+      <p>Redefining property experiences through excellence, trust and exceptional service.</p>
+    </div>
+
+    <div>
+      <h4>Explore</h4>
+      <a href="index.html">Home</a>
+      <a href="properties.html">Properties</a>
+      <a href="list.html">List Your Property</a>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div>
+      <h4>Discover</h4>
+      <a href="properties.html?state=Lagos">Lagos</a>
+      <a href="properties.html?state=Abuja">Abuja</a>
+      <a href="properties.html?state=Rivers">Rivers</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="currentYear"></span> Apex Properties. All Rights Reserved.</p>
+    <span>EXCELLENCE IN EVERY ADDRESS.</span>
+  </div>
+</footer>
+
+<script src="./assets/js/property-details.js"></script>
+</body>
+</html>

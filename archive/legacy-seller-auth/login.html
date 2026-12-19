@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to your Apex Properties seller account.">
+    <title>Seller Login | Apex Properties Estate</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="login-header">
+        <a href="index.html" class="brand">
+            
+            <span class="brand-icon">AP</span>
+            <span>
+                <strong>APEX properties</strong>
+                <small>REAL ESTATE & PROPERTIES </small>
+            </span>
+        </a>
+        
+        <a href="index.html" class="back-home">← Back to Home</a>
+               
+    </header>
+
+    <main class="login-container">
+
+        <section class="login-visual">
+            <div class="visual-overlay"></div>
+
+            <div class="visual-content">
+                <span class="eyebrow">YOUR PROPERTY. YOUR OPPORTUNITY.</span>
+                <h1>Where Property<br>Ownership Meets<br><em>Possibility.</em></h1>
+                <p>
+                    Access your seller account, showcase your property
+                    and connect with serious property buyers through
+                    Apex Properties Estate.
+                </p>
+
+                <div class="visual-footer">
+                    <span></span>
+                    <p>Exceptional properties. Exceptional opportunities.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-form-section">
+
+            <div class="form-wrapper">
+
+                <div class="mobile-brand">
+                    <span class="brand-icon">A</span>
+                    <strong>APEX PROPERTIES ESTATE</strong>
+                </div>
+
+                <span class="form-label">SELLER PORTAL</span>
+
+                <h2>Welcome Back</h2>
+
+                <p class="form-description">
+                    Sign in to your account to list and manage your properties.
+                </p>
+
+                <div id="message" class="message" role="alert" aria-live="polite"></div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your registered email"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <div class="password-label">
+                            <label for="password">Password</label>
+                            <a href="forgot-password.html">Forgot password?</a>
+                        </div>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button type="button" id="togglePassword" class="toggle-password">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="remember-row">
+                        <label>
+                            <input type="checkbox" id="remember">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" id="loginButton" class="login-button">
+                        <span id="buttonText">Sign In to Your Account</span>
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="register-link">
+                    Don't have a seller account?
+                    <a href="seller-register.html">Create an Account</a>
+                </div>
+
+                <div class="security-note">
+                    <span>🔒</span>
+                    <p>Your account and personal information are protected.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="login-footer">
+        © 2026 Apex Properties Estate. All Rights Reserved.
+    </footer>
+
+    <script src="login.js"></script>
+</body>
+</html>

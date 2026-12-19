@@ -1,0 +1,241 @@
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+
+[dev]
+  command = "npm run dev"
+  port = 8888
+
+[functions]
+  directory = "netlify/functions"
+  # NOTE (Phase 22): The Node.js function runtime is NOT controlled by the
+  # `runtime` key in netlify.toml. Per official Netlify documentation, the
+  # function runtime is determined by:
+  #   1. The Node.js version used for the build (must be a valid AWS Lambda
+  #      Node.js runtime not deprecated within two months), or
+  #   2. The AWS_LAMBDA_JS_RUNTIME environment variable set in Netlify
+  #      (UI, CLI, or API).
+  #
+  # Apex Properties uses native `crypto.argon2Sync` for Argon2id password
+  # hashing (src/security/password.mjs), which requires Node.js >= 24.7.0.
+  # Node.js 24 is Netlify's fallback default, and `nodejs24.x` is a valid
+  # AWS Lambda runtime.
+  #
+  # Required Netlify environment variable:
+  #   AWS_LAMBDA_JS_RUNTIME = nodejs24.x
+  #
+  # Do NOT set `runtime` here — it is not a recognized setting for controlling
+  # the Node.js function runtime and will be ignored by Netlify.
+
+[functions.aws_lambda]
+  # NOTE (Phase 22): Same as above — Node.js function runtime is controlled
+  # by AWS_LAMBDA_JS_RUNTIME, not by this key. Do not set `runtime` here.
+
+# Scheduled functions for production operations
+# Notification delivery worker - runs every 5 minutes
+[[functions]]
+  schedule = "*/5 * * * *"
+  path = "netlify/functions/admin/notifications/process-scheduled.mjs"
+
+# Cloudinary orphan cleanup - runs daily at 2 AM UTC
+[[functions]]
+  schedule = "0 2 * * *"
+  path = "netlify/functions/admin/uploads/cleanup-scheduled.mjs"
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/login"
+  to = "/.netlify/functions/admin/login"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/logout"
+  to = "/.netlify/functions/admin/logout"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/session"
+  to = "/.netlify/functions/admin/session"
+  status = 200
+
+[[redirects]]
+  from = "/api/submissions/create"
+  to = "/.netlify/functions/submissions/create"
+  status = 200
+
+[[redirects]]
+  from = "/api/uploads/sign"
+  to = "/.netlify/functions/uploads/sign"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/properties/pending"
+  to = "/.netlify/functions/admin/pending"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/properties/:id"
+  to = "/.netlify/functions/admin/properties/[id]"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/properties/:id/approve"
+  to = "/.netlify/functions/admin/properties/[id]/approve"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/properties/:id/reject"
+  to = "/.netlify/functions/admin/properties/[id]/reject"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/properties/:id/publish"
+  to = "/.netlify/functions/admin/properties/[id]/publish"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/properties/:id/unpublish"
+  to = "/.netlify/functions/admin/properties/[id]/unpublish"
+  status = 200
+
+[[redirects]]
+  from = "/api/public/properties"
+  to = "/.netlify/functions/public/properties"
+  status = 200
+
+[[redirects]]
+  from = "/api/public/properties/:id"
+  to = "/.netlify/functions/public/properties/[id]"
+  status = 200
+
+[[redirects]]
+  from = "/api/public/inspections"
+  to = "/.netlify/functions/public/inspections"
+  status = 200
+
+[[redirects]]
+  from = "/api/public/enquiries"
+  to = "/.netlify/functions/public/enquiries"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/enquiries"
+  to = "/.netlify/functions/admin/enquiries"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/enquiries/:id"
+  to = "/.netlify/functions/admin/enquiries/[id]"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/enquiries/:id/status"
+  to = "/.netlify/functions/admin/enquiries/[id]/status"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/enquiries/:id/priority"
+  to = "/.netlify/functions/admin/enquiries/[id]/priority"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/enquiries/:id/assign"
+  to = "/.netlify/functions/admin/enquiries/[id]/assign"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/enquiries/:id/notes"
+  to = "/.netlify/functions/admin/enquiries/[id]/notes"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/inspections"
+  to = "/.netlify/functions/admin/inspections"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/inspections/:id"
+  to = "/.netlify/functions/admin/inspections/[id]"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/inspections/:id/confirm"
+  to = "/.netlify/functions/admin/inspections/[id]/confirm"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/inspections/:id/reschedule"
+  to = "/.netlify/functions/admin/inspections/[id]/reschedule"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/inspections/:id/cancel"
+  to = "/.netlify/functions/admin/inspections/[id]/cancel"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/inspections/:id/complete"
+  to = "/.netlify/functions/admin/inspections/[id]/complete"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/notifications"
+  to = "/.netlify/functions/admin/notifications"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/notifications/list"
+  to = "/.netlify/functions/admin/notifications/list"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/notifications/process"
+  to = "/.netlify/functions/admin/notifications/process"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/notifications/:id/retry"
+  to = "/.netlify/functions/admin/notifications/[id]/retry"
+  status = 200
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin/index.html"
+  status = 200
+  conditions = {Path = "/admin/*"}
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://fonts.googleapis.com; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: https://res.cloudinary.com https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.cloudinary.com; frame-ancestors 'none';"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://fonts.googleapis.com; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: https://res.cloudinary.com https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.cloudinary.com; frame-ancestors 'none';"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'none'; frame-ancestors 'none';"

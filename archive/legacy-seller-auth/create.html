@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Seller Account | Apex Properties Estate</title>
+
+    <link rel="stylesheet" href="/create.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="register-header">
+    <a href="index.html" class="brand">
+        <span class="brand-icon">AP</span>
+        <span>
+            <strong>APEX</strong>
+            <small>PROPERTIES ESTATE</small>
+        </span>
+    </a>
+
+    <a href="login.html" class="header-login">Already have an account? <b>Sign In</b></a>
+</header>
+
+<main class="register-container">
+
+    <section class="register-visual">
+        <div class="overlay"></div>
+
+        <div class="visual-content">
+            <span class="eyebrow">WELCOME TO APEX PROPERTIES</span>
+
+            <h1>Your Property<br>Journey Begins<br><em>Here.</em></h1>
+
+            <p>
+                Create your seller account and unlock the opportunity
+                to showcase your properties to potential buyers
+                across Nigeria.
+            </p>
+
+            <div class="visual-bottom">
+                <span></span>
+                <p>Trust. Excellence. Exceptional Properties.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="register-form-section">
+
+        <div class="form-wrapper">
+
+            <div class="mobile-brand">
+                <span class="brand-icon">A</span>
+                <strong>APEX PROPERTIES ESTATE</strong>
+            </div>
+
+            <span class="form-label">SELLER REGISTRATION</span>
+
+            <h2>Create Your Account</h2>
+
+            <p class="description">
+                Fill in your details below to create your seller account.
+            </p>
+
+            <div id="message" class="message" role="alert" aria-live="polite"></div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="example@email.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="+234 800 000 0000"
+                            autocomplete="tel"
+                            maxlength="20"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Residential Address *</label>
+                    <input
+                        type="text"
+                        id="address"
+                        name="address"
+                        placeholder="Enter your residential address"
+                        autocomplete="street-address"
+                        maxlength="200"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="state">State of Residence *</label>
+
+                        <select id="state" name="state" required>
+                            <option value="">Select State</option>
+                            <option>Abia</option>
+                            <option>Adamawa</option>
+                            <option>Akwa Ibom</option>
+                            <option>Anambra</option>
+                            <option>Bauchi</option>
+                            <option>Bayelsa</option>
+                            <option>Benue</option>
+                            <option>Borno</option>
+                            <option>Cross River</option>
+                            <option>Delta</option>
+                            <option>Ebonyi</option>
+                            <option>Edo</option>
+                            <option>Ekiti</option>
+                            <option>Enugu</option>
+                            <option>FCT Abuja</option>
+                            <option>Gombe</option>
+                            <option>Imo</option>
+                            <option>Jigawa</option>
+                            <option>Kaduna</option>
+                            <option>Kano</option>
+                            <option>Katsina</option>
+                            <option>Kebbi</option>
+                            <option>Kogi</option>
+                            <option>Kwara</option>
+                            <option>Lagos</option>
+                            <option>Nasarawa</option>
+                            <option>Niger</option>
+                            <option>Ogun</option>
+                            <option>Ondo</option>
+                            <option>Osun</option>
+                            <option>Oyo</option>
+                            <option>Plateau</option>
+                            <option>Rivers</option>
+                            <option>Sokoto</option>
+                            <option>Taraba</option>
+                            <option>Yobe</option>
+                            <option>Zamfara</option>
+
+                            
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lga">Local Government Area *</label>
+                        <input
+                            type="text"
+                            id="lga"
+                            name="lga"
+                            placeholder="Enter your LGA"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="password">Create Password *</label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Minimum 8 characters"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button type="button" class="toggle-password" data-target="password">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Repeat your password"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button type="button" class="toggle-password" data-target="confirmPassword">Show</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="password-hint">
+                    Use at least 8 characters, including an uppercase letter,
+                    a lowercase letter and a number.
+                </p>
+
+                <label class="terms">
+                    <input type="checkbox" id="terms" required>
+                    <span>
+                        I agree to the
+                        <a href="terms.html" target="_blank">Terms and Conditions</a>
+                        and
+                        <a href="privacy.html" target="_blank">Privacy Policy</a>
+                        of Apex Properties Estate.
+                    </span>
+                </label>
+
+                <button type="submit" class="register-button" id="registerButton">
+                    <span id="buttonText">Create Seller Account</span>
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="login-link">
+                Already registered?
+                <a href="login.html">Login to your account</a>
+            </div>
+
+            <div class="security-note">
+                🔒 Your information is securely handled.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Apex Properties Estate. All Rights Reserved.
+</footer>
+
+<script src="seller-register.js"></script>
+
+</body>
+</html>

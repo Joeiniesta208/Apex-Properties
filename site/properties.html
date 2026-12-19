@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore premium properties for sale and rent across Nigeria with Apex Properties.">
+  <title>Properties | Apex Properties</title>
+  <link rel="stylesheet" href="./assets/css/properties.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<header class="header">
+  <a href="index.html" class="brand">
+    <span class="brand-icon">AP</span>
+    <span>APEX <small>PROPERTIES</small></span>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="properties.html" class="active">Properties</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="list.html" class="nav-submit">List Your Property</a>
+    <a href="list.html">List Your Property</a>
+  </nav>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+    <i class="fas fa-bars"></i>
+  </button>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="eyebrow">THE APEX PROPERTY COLLECTION</span>
+      <h1>Find a Place<br><em>Worth Calling Home.</em></h1>
+      <p>
+        Discover exceptional properties in Nigeria's most desirable
+        locations. Your next investment begins here.
+      </p>
+      <a href="#propertySection" class="gold-button">
+        Explore Properties <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="hero-bottom">
+      <span>EXCEPTIONAL SPACES. EXCEPTIONAL LIVING.</span>
+      <span>NIGERIA</span>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="search-wrapper" id="propertySection">
+    <div class="search-heading">
+      <div>
+        <span class="eyebrow dark">PROPERTY DISCOVERY</span>
+        <h2>Find Your Perfect Property</h2>
+        <p>Refine your search to discover properties that match your needs.</p>
+      </div>
+    </div>
+
+    <div class="filter-panel">
+      <div class="filter-field">
+        <label for="stateFilter">STATE / TERRITORY</label>
+        <select id="stateFilter">
+          <option value="">All Nigeria</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="locationFilter">CITY / NEIGHBOURHOOD</label>
+        <input id="locationFilter" type="text"
+          placeholder="e.g. Lekki, Asokoro, GRA">
+      </div>
+
+      <div class="filter-field">
+        <label for="purposeFilter">PROPERTY PURPOSE</label>
+        <select id="purposeFilter">
+          <option value="">Buy or Rent</option>
+          <option value="sale">For Sale</option>
+          <option value="rent">For Rent</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="typeFilter">PROPERTY TYPE</label>
+        <select id="typeFilter">
+          <option value="">All Types</option>
+          <option value="house">Houses</option>
+          <option value="apartment">Apartments</option>
+          <option value="duplex">Duplexes</option>
+          <option value="land">Land</option>
+          <option value="commercial">Commercial</option>
+          <option value="bungalow">Bungalows</option>
+          <option value="penthouse">Penthouses</option>
+          <option value="terrace">Terrace Houses</option>
+          <option value="warehouse">Warehouses</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="bedroomFilter">BEDROOMS</label>
+        <select id="bedroomFilter">
+          <option value="">Any</option>
+          <option value="1">1+</option>
+          <option value="2">2+</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+          <option value="5">5+</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="minPrice">MINIMUM PRICE (₦)</label>
+        <input type="number" id="minPrice" min="0" placeholder="Minimum">
+      </div>
+
+      <div class="filter-field">
+        <label for="maxPrice">MAXIMUM PRICE (₦)</label>
+        <input type="number" id="maxPrice" min="0" placeholder="Maximum">
+      </div>
+
+      <div class="filter-actions">
+        <button id="searchBtn" class="search-button">
+          <i class="fas fa-search"></i> Search Properties
+        </button>
+        <button id="resetBtn" class="reset-button">Clear Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTINGS -->
+  <section class="listings-section">
+    <div class="listings-heading">
+      <div>
+        <span class="eyebrow dark">CURATED FOR YOU</span>
+        <h2>Explore Our Properties</h2>
+        <p id="resultCount">Discover exceptional properties across Nigeria.</p>
+      </div>
+
+      <div class="sort-wrapper">
+        <label for="sortFilter">Sort by</label>
+        <select id="sortFilter">
+          <option value="newest">Newest First</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="loading" class="status-message">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>Discovering available properties...</p>
+    </div>
+
+    <div class="property-grid" id="propertyGrid"></div>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <i class="fas fa-house-circle-exclamation"></i>
+      <h3>No Properties Found</h3>
+      <p>We couldn't find properties matching your search. Try changing your filters.</p>
+      <button class="gold-button" id="emptyReset">Clear Search</button>
+    </div>
+
+    <div id="errorState" class="empty-state" hidden>
+      <i class="fas fa-triangle-exclamation"></i>
+      <h3>Unable to Load Properties</h3>
+      <p>Please check your connection and try again.</p>
+      <button class="gold-button" id="retryBtn">Try Again</button>
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <!-- LOCATION SECTION -->
+  <section class="location-section">
+    <div class="location-intro">
+      <span class="eyebrow">EXPLORE NIGERIA</span>
+      <h2>Find Your Next Address.</h2>
+      <p>From vibrant city centres to exclusive residential communities, explore property opportunities across Nigeria.</p>
+    </div>
+
+    <div class="location-grid">
+      <a href="properties.html?state=Lagos" class="location-card">
+        <span>Lagos State</span><i class="fas fa-arrow-up-right-from-square"></i>
+      </a>
+      <a href="properties.html?state=Abuja" class="location-card">
+        <span>FCT Abuja</span><i class="fas fa-arrow-up-right-from-square"></i>
+      </a>
+      <a href="properties.html?state=Rivers" class="location-card">
+        <span>Rivers State</span><i class="fas fa-arrow-up-right-from-square"></i>
+      </a>
+      <a href="properties.html?state=Oyo" class="location-card">
+        <span>Oyo State</span><i class="fas fa-arrow-up-right-from-square"></i>
+      </a>
+      <a href="properties.html?state=Ogun" class="location-card">
+        <span>Ogun State</span><i class="fas fa-arrow-up-right-from-square"></i>
+      </a>
+      <a href="properties.html?state=Delta" class="location-card">
+        <span>Delta State</span><i class="fas fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+
+    <a href="#propertySection" class="all-locations">
+      Explore all Nigerian locations <i class="fas fa-arrow-right"></i>
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">A</span>
+        <span>APEX <small>PROPERTIES</small></span>
+      </a>
+      <p>Redefining property experiences through excellence, trust and exceptional service.</p>
+    </div>
+
+    <div>
+      <h4>Explore</h4>
+      <a href="index.html">Home</a>
+      <a href="properties.html">Properties</a>
+      <a href="list.html">List Your Property</a>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div>
+      <h4>Discover</h4>
+      <a href="properties.html?state=Lagos">Lagos</a>
+      <a href="properties.html?state=Abuja">Abuja</a>
+      <a href="properties.html?state=Rivers">Rivers</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="currentYear"></span> Apex Properties. All Rights Reserved.</p>
+    <span>EXCELLENCE IN EVERY ADDRESS.</span>
+  </div>
+</footer>
+
+<script src="./assets/js/properties.js"></script>
+</body>
+</html>

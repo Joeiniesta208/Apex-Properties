@@ -1,0 +1,37 @@
+{
+  "name": "apex-properties",
+  "version": "0.1.0",
+  "description": "Apex Properties - Real Estate Platform",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "scripts": {
+    "dev": "echo 'Use Netlify CLI (netlify dev) for local development.'",
+    "build": "echo 'No build step required for static site. Assets are served directly.'",
+    "test": "node --experimental-test-coverage --test tests/unit/**/*.test.mjs tests/integration/**/*.test.mjs tests/security/**/*.test.mjs",
+    "test:unit": "node --test tests/unit/**/*.test.mjs",
+    "test:integration": "node --test tests/integration/**/*.test.mjs",
+    "test:security": "node --test tests/security/**/*.test.mjs",
+    "test:staging": "SESSION_SECRET=staging-secret node --test tests/unit/**/*.test.mjs tests/security/**/*.test.mjs",
+    "test:e2e": "npx playwright test tests/e2e/acceptance.test.mjs",
+    "lint": "echo 'Linting not configured yet. Add eslint in a future phase.'"
+  },
+  "dependencies": {
+    "cloudinary": "^2.12.0",
+    "mongodb": "^7.10.1"
+  },
+  "keywords": [
+    "real-estate",
+    "netlify",
+    "mongodb",
+    "cloudinary",
+    "serverless"
+  ],
+  "author": "Apex Properties",
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

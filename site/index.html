@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover premium properties, buy, rent, sell and book property inspections with us.">
+    <title>APEX PROPERTIES | Find Your Perfect Property</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+    <p>Find your dream property with confidence.</p>
+    <div>
+        <a href="#contact">Contact Us</a>
+        <span>|</span>
+        <a href="#list-property">List Your Property</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+    <a href="#" class="logo">
+        <div class="logo-icon">AP</div>
+        <div>
+            <strong>APEX<span>PROPERTIES</span></strong>
+            <small>REAL ESTATE & PROPERTIES</small>
+        </div>
+    </a>
+
+    <nav class="desktop-nav">
+        <a href="#">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="#locations">Locations</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+        <a href="list.html" class="sell-btn">+ List Your Property</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="mobile-menu" id="mobileMenu">
+    <div class="menu-header">
+        <h3>Explore ApexProperties</h3>
+        <button id="closeMenu" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="mobile-nav">
+        <a href="#">Home</a>
+        <a href="#listings">All Properties</a>
+
+        <details class="location-dropdown" open>
+            <summary>Listings by Location <span>+</span></summary>
+            <div class="location-links">
+                <strong>South-South</strong>
+                <a href="#listings">Delta State</a>
+                <a href="#listings">Rivers State</a>
+                <a href="#listings">Edo State</a>
+                <a href="#listings">Bayelsa State</a>
+                <a href="#listings">Akwa Ibom State</a>
+                <a href="#listings">Cross River State</a>
+
+                <strong>South-West</strong>
+                <a href="#listings">Lagos State</a>
+                <a href="#listings">Ogun State</a>
+                <a href="#listings">Oyo State</a>
+                <a href="#listings">Ondo State</a>
+
+                <strong>Other Locations</strong>
+                <a href="#listings">Abuja</a>
+                <a href="#listings">Anambra State</a>
+                <a href="#listings">Enugu State</a>
+            </div>
+        </details>
+
+        <a href="#list-property">List Your Property</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a>
+    </nav>
+
+    <div class="menu-bottom">
+        <p>Looking for your next property?</p>
+        <a href="#listings" class="menu-cta">Explore Properties</a>
+    </div>
+</aside>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <span class="eyebrow">YOUR PROPERTY JOURNEY STARTS HERE</span>
+
+        <h1>Find a Place<br>You'll Love to <span>Call Home.</span></h1>
+
+        <p>
+            Discover exceptional properties, explore prime locations
+            and find the right investment with a real estate partner you can trust.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#listings" class="primary-btn">Explore Properties →</a>
+            <a href="#list-property" class="outline-btn">Sell Your Property</a>
+        </div>
+    </div>
+
+    <div class="search-wrapper">
+        <div class="search-heading">
+            <h3>Find Your Perfect Property</h3>
+            <p>Search through available properties.</p>
+        </div>
+
+        <form class="property-search" id="searchForm">
+
+            <div class="search-field">
+                <label>I'm looking for</label>
+                <select name="purpose">
+                    <option value="">Buy or Rent</option>
+                    <option value="sale">For Sale</option>
+                    <option value="rent">For Rent</option>
+                </select>
+            </div>
+
+            <div class="search-field">
+                <label>Property Type</label>
+                <select name="type">
+                    <option value="">All Property Types</option>
+                    <option>House</option>
+                    <option>Apartment</option>
+                    <option>Duplex</option>
+                    <option>Land</option>
+                    <option>Commercial Property</option>
+                </select>
+            </div>
+
+            <div class="search-field">
+                <label>Location</label>
+                <input type="text" name="location" placeholder="Enter city or area">
+            </div>
+
+            <button type="submit" class="search-btn">⌕ Search Properties</button>
+
+        </form>
+    </div>
+</section>
+
+
+<!-- TRUST SECTION -->
+<section class="trust-section">
+    <div>
+        <h3>Trusted Property Solutions</h3>
+        <p>Helping people find, buy, rent and invest in real estate.</p>
+    </div>
+    <div class="trust-items">
+        <span>✓ Verified Listings</span>
+        <span>✓ Professional Guidance</span>
+        <span>✓ Seamless Inspections</span>
+    </div>
+</section>
+
+
+<!-- FEATURED PROPERTIES -->
+<section class="section" id="listings">
+
+    <div class="section-top">
+        <div>
+            <span class="section-tag">EXPLORE OUR COLLECTION</span>
+            <h2>Featured Properties</h2>
+            <p>Discover some of the finest properties available.</p>
+        </div>
+        <a href="#listings" class="text-link">View All Properties →</a>
+    </div>
+
+    <div class="property-grid">
+
+        <!-- PROPERTY 1 -->
+        <article class="property-card">
+            <div class="property-image">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900" alt="Luxury residential house">
+                <span class="property-status">For Sale</span>
+                <button class="favorite" aria-label="Add to favourites">♡</button>
+            </div>
+
+            <div class="property-info">
+                <span class="property-type">LUXURY RESIDENTIAL</span>
+                <h3>Contemporary Luxury Duplex</h3>
+                <p class="property-location">⌖ Lekki Phase 1, Lagos</p>
+                <div class="property-features">
+                    <span>🛏 5 Beds</span>
+                    <span>♧ 4 Baths</span>
+                    <span>▱ 2 Garage</span>
+                </div>
+                <div class="property-bottom">
+                    <div>
+                        <small>Asking Price</small>
+                        <h3>₦185,000,000</h3>
+                    </div>
+                    <a href="#inspection" class="details-btn">View Details</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- PROPERTY 2 -->
+        <article class="property-card">
+            <div class="property-image">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900" alt="Modern bungalow">
+                <span class="property-status rent">For Rent</span>
+                <button class="favorite" aria-label="Add to favourites">♡</button>
+            </div>
+
+            <div class="property-info">
+                <span class="property-type">MODERN RESIDENTIAL</span>
+                <h3>Beautiful Modern Residence</h3>
+                <p class="property-location">⌖ GRA, Port Harcourt</p>
+                <div class="property-features">
+                    <span>🛏 4 Beds</span>
+                    <span>♧ 3 Baths</span>
+                    <span>▱ Parking</span>
+                </div>
+                <div class="property-bottom">
+                    <div>
+                        <small>Annual Rent</small>
+                        <h3>₦5,500,000</h3>
+                    </div>
+                    <a href="#inspection" class="details-btn">View Details</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- PROPERTY 3 -->
+        <article class="property-card">
+            <div class="property-image">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900" alt="Modern apartment">
+                <span class="property-status">For Sale</span>
+                <button class="favorite" aria-label="Add to favourites">♡</button>
+            </div>
+
+            <div class="property-info">
+                <span class="property-type">PREMIUM APARTMENT</span>
+                <h3>Elegant Three Bedroom Apartment</h3>
+                <p class="property-location">⌖ Asaba, Delta State</p>
+                <div class="property-features">
+                    <span>🛏 3 Beds</span>
+                    <span>♧ 3 Baths</span>
+                    <span>▱ Parking</span>
+                </div>
+                <div class="property-bottom">
+                    <div>
+                        <small>Asking Price</small>
+                        <h3>₦65,000,000</h3>
+                    </div>
+                    <a href="#inspection" class="details-btn">View Details</a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- LOCATIONS -->
+<section class="locations-section" id="locations">
+    <div class="section-top">
+        <div>
+            <span class="section-tag">EXPLORE DESTINATIONS</span>
+            <h2>Find Properties by Location</h2>
+            <p>Explore real estate opportunities across different locations.</p>
+        </div>
+    </div>
+
+    <div class="location-grid">
+
+        <a href="#listings" class="location-card">
+            <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=700" alt="Lagos">
+            <div><h3>Lagos</h3><span>Explore Properties →</span></div>
+        </a>
+
+        <a href="#listings" class="location-card">
+            <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=700" alt="Abuja">
+            <div><h3>Abuja</h3><span>Explore Properties →</span></div>
+        </a>
+
+        <a href="#listings" class="location-card">
+            <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=700" alt="Port Harcourt">
+            <div><h3>Port Harcourt</h3><span>Explore Properties →</span></div>
+        </a>
+
+        <a href="#listings" class="location-card">
+            <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=700" alt="Delta">
+            <div><h3>Delta State</h3><span>Explore Properties →</span></div>
+        </a>
+
+    </div>
+</section>
+
+
+<!-- SELL PROPERTY -->
+<!-- <section class="sell-section" id="list-property">
+    <div class="sell-content">
+        <span class="section-tag">FOR PROPERTY OWNERS</span>
+        <h2>Have a Property to Sell or Rent?</h2>
+        <p>
+            Reach serious property seekers by listing your property
+            on our platform. Submit your details and let our team
+            help connect your property with the right customers.
+        </p>
+        <a href="#seller-form" class="primary-btn">Submit Your Property →</a>
+    </div>
+
+    <div class="sell-image">
+        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1000" alt="Beautiful modern property">
+    </div>
+</section>
+ -->
+
+<!-- SELLER SUBMISSION FORM -->
+<!-- <section class="form-section" id="seller-form">
+    <div class="form-heading">
+        <span class="section-tag">PROPERTY SUBMISSION</span>
+        <h2>List Your Property With Us</h2>
+        <p>Provide accurate information about your property.</p>
+    </div>
+
+    <form class="main-form" id="sellerForm">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="sellerName" placeholder="Your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" name="sellerPhone" placeholder="+234..." required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" name="sellerEmail" placeholder="Your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label>Property Title *</label>
+                <input type="text" name="title" placeholder="e.g. Luxury 4 Bedroom Duplex" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Property Category *</label>
+                <select name="propertyType" required>
+                    <option value="">Select category</option>
+                    <option>Duplex</option>
+                    <option>Apartment</option>
+                    <option>Bungalow</option>
+                    <option>Land</option>
+                    <option>Commercial Property</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Listing Purpose *</label>
+                <select name="purpose" required>
+                    <option value="">Select purpose</option>
+                    <option>For Sale</option>
+                    <option>For Rent</option>
+                    <option>Short Let</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>State *</label>
+                <input type="text" name="state" placeholder="Enter state" required>
+            </div>
+
+            <div class="form-group">
+                <label>City / Area *</label>
+                <input type="text" name="location" placeholder="Enter city or area" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Asking Price (₦) *</label>
+                <input type="number" name="price" min="1" placeholder="Enter price" required>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Bedrooms</label>
+                <input type="number" name="bedrooms" min="0" placeholder="Number of bedrooms">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Full Property Description *</label>
+            <textarea name="description" rows="5" placeholder="Describe the property, facilities, features and other important details..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Property Images *</label>
+            <input type="file" name="images" accept="image/*" multiple required>
+            <small>You can select multiple property photographs.</small>
+        </div>
+
+        <label class="checkbox-label">
+            <input type="checkbox" required>
+            I confirm that the information submitted is accurate and that I am authorised to list this property.
+        </label>
+
+        <button type="submit" class="submit-btn">Submit Property for Review →</button>
+    </form>
+</section> -->
+
+
+<!-- INSPECTION BOOKING -->
+<section class="inspection-section" id="inspection">
+    <div class="inspection-info">
+        <span class="section-tag">SCHEDULE A VISIT</span>
+        <h2>See It. Experience It. Make It Yours.</h2>
+        <p>
+            Found a property you love? Schedule a physical inspection
+            with our team and experience the property before making
+            your decision.
+        </p>
+        <div class="inspection-points">
+            <span>✓ Flexible inspection scheduling</span>
+            <span>✓ Professional property assistance</span>
+            <span>✓ Direct communication with our team</span>
+        </div>
+    </div>
+
+    <div class="inspection-form-card">
+        <h3>Book a Property Inspection</h3>
+        <p>Complete the form and our team will contact you.</p>
+
+        <form id="inspectionForm">
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="name" required placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" name="phone" required placeholder="+234...">
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Your email">
+            </div>
+
+            <div class="form-group">
+                <label>Property of Interest *</label>
+                <input type="text" name="property" required placeholder="Property name or listing ID">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Preferred Date *</label>
+                    <input type="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Time</label>
+                    <input type="time" name="time">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Request Inspection →</button>
+        </form>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1000" alt="Premium property interior">
+    </div>
+
+    <div class="about-content">
+        <span class="section-tag">ABOUT OUR COMPANY</span>
+        <h2>Real Estate Decisions Deserve the Right Partner.</h2>
+        <p>
+            We are committed to making property transactions easier,
+            more transparent and more rewarding. Whether you are
+            buying, selling, renting or investing, our team is here
+            to guide you through every step.
+        </p>
+        <a href="#contact" class="primary-btn">Get in Touch →</a>
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <div class="contact-info">
+        <span class="section-tag">LET'S TALK PROPERTY</span>
+        <h2>We're Here to Help You Find the Right Property.</h2>
+        <p>Have questions? Our team is ready to assist you.</p>
+
+        <div class="contact-item">
+            <span>☎</span>
+            <div>
+                <strong>Call Us</strong>
+                <p>+234 7056206407</p>
+            </div>
+        </div>
+
+        <div class="contact-item">
+            <span>✉</span>
+            <div>
+                <strong>Email Us</strong>
+                <p>joswephfrancis208@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="contact-item">
+            <span>⌖</span>
+            <div>
+                <strong>Visit Our Office</strong>
+                <p>7 Etudo Street Achara Layout, Enugu Nigeria</p>
+            </div>
+        </div>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+        <h3>Send Us a Message</h3>
+
+        <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" name="name" required placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" name="email" required placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+            <label>Subject</label>
+            <select name="subject">
+                <option>Property Enquiry</option>
+                <option>Buying a Property</option>
+                <option>Selling a Property</option>
+                <option>Inspection Request</option>
+                <option>General Enquiry</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Message *</label>
+            <textarea name="message" rows="5" required placeholder="How can we help you?"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Message →</button>
+    </form>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="#" class="logo footer-logo">
+                <div class="logo-icon">AP</div>
+                <div>
+                    <strong>APEX<span>PROPERTIES</span></strong>
+                    <small>REAL ESTATE & PROPERTIES</small>
+                </div>
+            </a>
+            <p>Your trusted partner for buying, selling, renting and investing in real estate.</p>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="#">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#listings">Properties</a>
+            <a href="#list-property">List Property</a>
+        </div>
+
+        <div>
+            <h4>Property Types</h4>
+            <a href="#listings">Houses</a>
+            <a href="#listings">Apartments</a>
+            <a href="#listings">Lands</a>
+            <a href="#listings">Commercial</a>
+        </div>
+
+        <div>
+            <h4>Get in Touch</h4>
+            <a href="#contact">Contact Us</a>
+            <a href="#inspection">Book Inspection</a>
+            <a href="#locations">Our Locations</a>
+            <a href="#list-property">Sell With Us</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Apex Properties. All Rights Reserved.</p>
+        <p>Designed for better property experiences.</p>
+    </div>
+</footer>
+
+<script src="./assets/js/script.js"></script>
+</body>
+</html>
