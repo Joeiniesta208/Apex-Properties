@@ -1,0 +1,283 @@
+
+=== Cloudinary Upload Unit Tests ===
+
+  PASS: generatePublicId produces correct format
+  PASS: generatePublicId produces unique IDs
+  PASS: generateSignedUploadParams produces valid parameters
+  PASS: generateSignedUploadParams produces unique signatures
+  PASS: generateSignedUploadParams produces unique signatures
+
+Cloudinary upload tests: 5 passed, 0 failed
+
+✔ tests\unit\cloudinary-upload.test.mjs (2482.2565ms)
+
+=== Email Service Unit Tests ===
+
+  PASS: isValidEmail accepts valid emails
+  PASS: isValidEmail rejects invalid emails
+  PASS: isValidSenderEmail accepts valid sender emails
+  PASS: isValidSenderEmail rejects invalid sender emails
+  PASS: escapeEmailText escapes HTML special characters
+  PASS: escapeEmailText returns empty for null/undefined
+  PASS: isSafeAppUrl accepts safe URLs on configured domain
+  PASS: isSafeAppUrl rejects unsafe URLs
+  PASS: hashEmailForDisplay produces consistent hash
+  PASS: hashEmailForDisplay normalizes case
+  PASS: DELIVERY_STATUS defines all expected states
+  PASS: EMAIL_CONFIGURED is boolean
+
+Email service tests: 12 passed, 0 failed
+
+✔ tests\unit\email-service.test.mjs (797.857ms)
+
+=== Enquiry Service Unit Tests ===
+
+  PASS: generateEnquiryReference produces correct format
+  PASS: generateEnquiryReference produces unique IDs
+  PASS: validateObjectId accepts valid ObjectId strings
+  PASS: validateObjectId rejects invalid strings
+  PASS: isValidEmail accepts valid emails
+  PASS: isValidEmail rejects invalid emails
+  PASS: validatePhoneNumber accepts Nigerian formats
+  PASS: validatePhoneNumber rejects invalid phones
+  PASS: validateCategory accepts valid categories
+  PASS: validateCategory rejects invalid categories
+  PASS: validatePriority accepts valid priorities
+  PASS: validatePriority rejects invalid priorities
+  PASS: STATUS_TRANSITIONS defines valid transitions
+  PASS: VALID_STATUSES contains all expected statuses
+  PASS: VALID_PRIORITIES contains all expected priorities
+  PASS: VALID_CATEGORIES contains all expected categories
+
+Enquiry service tests: 16 passed, 0 failed
+
+✔ tests\unit\enquiry-service.test.mjs (1780.1083ms)
+
+=== Inspection Service Unit Tests ===
+
+  PASS: generateInspectionReference produces correct format
+  PASS: generateInspectionReference produces unique IDs
+  PASS: validateObjectId accepts valid ObjectId strings
+  PASS: validateObjectId rejects invalid strings
+  PASS: isValidEmail accepts valid emails
+  PASS: isValidEmail rejects invalid emails
+  PASS: validatePhoneNumber accepts Nigerian formats
+  PASS: validatePhoneNumber rejects invalid phones
+  PASS: parseWatDateTime converts WAT to UTC
+  PASS: parseWatDateTime rejects invalid formats
+  PASS: parseWatDateTime rejects invalid dates (Feb 30)
+  PASS: formatWatDate and formatWatTime round-trip
+  PASS: formatWatDate handles UTC rollback to previous day
+  PASS: STATUS_TRANSITIONS defines valid transitions
+  PASS: VALID_STATUSES contains all expected statuses
+
+Inspection service tests: 15 passed, 0 failed
+
+✔ tests\unit\inspection-service.test.mjs (1641.7282ms)
+
+=== Notification Outbox Unit Tests ===
+
+  PASS: generateIdempotencyKey produces consistent hash
+  PASS: generateIdempotencyKey produces different keys for different events
+  PASS: generateIdempotencyKey normalizes email case
+  PASS: calculateNextRetry uses exponential backoff
+  PASS: calculateNextRetry caps at MAX_RETRY_DELAY_MS
+  PASS: NOTIFICATION_EVENTS defines all expected events
+  PASS: DELIVERY_STATUS defines all expected states
+  PASS: DEFAULT_MAX_ATTEMPTS is 5
+
+Notification outbox tests: 8 passed, 0 failed
+
+✔ tests\unit\notification-outbox.test.mjs (1003.8209ms)
+
+=== Notification Service Unit Tests ===
+
+  PASS: getEmailTemplate throws for unknown event type
+  PASS: getEmailTemplate returns template for known event
+  PASS: getEmailTemplate returns template for inspection_request_ack
+  PASS: getEmailTemplate returns template for inspection_confirmed
+  PASS: getEmailTemplate returns template for inspection_rescheduled
+  PASS: getEmailTemplate returns template for inspection_cancelled
+  PASS: getEmailTemplate returns template for enquiry_ack
+  PASS: getEmailTemplate returns template for admin_new_property
+  PASS: getEmailTemplate returns template for admin_new_inspection
+  PASS: getEmailTemplate returns template for admin_new_enquiry
+  PASS: Email templates escape HTML in user-supplied text
+  PASS: Email templates include submission reference
+  PASS: Email templates include property title
+  PASS: Email templates include submission warning about approval
+  PASS: Email templates include inspection reference
+  PASS: Email templates warn that preferred time is not confirmed
+  PASS: Email templates include enquiry reference
+
+Notification service tests: 17 passed, 0 failed
+
+✔ tests\unit\notification-service.test.mjs (990.9725ms)
+
+=== Password Security Unit Tests ===
+
+  PASS: hashPassword produces a valid PHC-format hash
+  PASS: verifyPassword returns true for correct password
+  PASS: verifyPassword returns false for wrong password
+  PASS: verifyPassword throws on invalid hash format
+  PASS: verifyPassword throws on empty password
+  PASS: hashing same password twice produces different hashes (salting)
+  PASS: hash parameters are within recommended ranges
+  PASS: generateToken produces unique tokens
+  PASS: generateToken with custom length
+  PASS: signValue produces deterministic signatures
+  PASS: signValue produces different signatures for different secrets
+  PASS: safeCompare returns true for equal values
+  PASS: safeCompare returns false for different values
+  PASS: safeCompare returns false for different lengths
+  PASS: safeCompare handles buffers
+
+Password tests: 15 passed, 0 failed
+
+✔ tests\unit\password.test.mjs (352.3197ms)
+
+=== Property Moderation Service Unit Tests ===
+
+  PASS: validateObjectId accepts valid ObjectId strings
+  PASS: validateObjectId rejects invalid strings
+  PASS: getPropertyById returns property details
+  PASS: getPropertyById returns 404 for non-existent property
+  PASS: getPropertyById returns 400 for invalid ID
+  PASS: approveProperty approves a pending property
+  PASS: approveProperty records administrative note
+  PASS: approveProperty rejects already approved property
+  PASS: approveProperty rejects already rejected property
+  PASS: rejectProperty rejects a pending property
+  PASS: rejectProperty requires a rejection reason
+  PASS: rejectProperty requires a sufficiently long rejection reason
+  PASS: rejectProperty rejects already rejected property
+  PASS: rejectProperty rejects already approved property
+  PASS: publishProperty publishes an approved unpublished property
+  PASS: publishProperty records administrative note
+  PASS: publishProperty rejects non-approved property
+  PASS: publishProperty rejects already published property
+  PASS: publishProperty returns 404 for non-existent property
+  PASS: publishProperty returns 400 for invalid ID
+  PASS: unpublishProperty unpublishes an approved published property
+  PASS: unpublishProperty records administrative note
+  PASS: unpublishProperty rejects non-published property
+  PASS: unpublishProperty rejects unapproved property
+  PASS: unpublishProperty returns 404 for non-existent property
+  PASS: unpublishProperty returns 400 for invalid ID
+  PASS: getPublishedProperties returns only approved published properties
+  PASS: getPublishedProperties supports pagination
+  PASS: getPublishedProperties supports state filter
+  PASS: getPublishedProperties supports purpose filter
+  PASS: getPublishedProperties supports price range filter
+  PASS: getPublishedProperties supports minBedrooms filter
+  PASS: getPublishedProperties excludes internal fields
+  PASS: getPublishedPropertyById returns published property
+  PASS: getPublishedPropertyById returns 404 for unpublished property
+  PASS: getPublishedPropertyById returns 404 for non-approved property
+  PASS: getPublishedPropertyById returns 404 for non-existent property
+  PASS: getPublishedPropertyById returns 400 for invalid ID
+  PASS: moderation history preserves previous entries
+  PASS: sanitizePropertyForResponse excludes _fingerprint
+
+Moderation service tests: 40 passed, 0 failed
+
+✔ tests\unit\property-moderation.test.mjs (1817.0728ms)
+
+=== Session Management Unit Tests ===
+
+  PASS: createSession creates a session with token and expiry
+  PASS: validateSession returns valid for correct token
+  PASS: validateSession returns invalid for wrong token
+  PASS: validateSession returns invalid for null token
+  PASS: validateSession returns invalid for empty token
+  PASS: revokeCurrentSession revokes the matching session
+  PASS: revokeCurrentSession returns false for unknown token
+  PASS: revokeAllSessionsForAdmin revokes all sessions for admin
+  PASS: validateSession returns invalid for expired session
+  PASS: validateSession rejects session for deactivated admin
+  PASS: buildSessionCookie produces valid cookie string
+  PASS: clearSessionCookie produces expired cookie
+  PASS: COOKIE_NAME is apex_session
+  PASS: ensureSessionIndexes completes without error
+
+Session tests: 14 passed, 0 failed
+
+✔ tests\unit\session.test.mjs (1101.3174ms)
+
+=== Submission Service Unit Tests ===
+
+  PASS: generateSubmissionReference produces APX- format
+  PASS: generateSubmissionReference produces unique references
+  PASS: hashIdempotencyKey produces consistent hash
+  PASS: hashIdempotencyKey produces different hashes for different keys
+  PASS: createRequestFingerprint produces consistent fingerprint
+  PASS: createRequestFingerprint produces different fingerprints for different data
+  PASS: hashIp produces consistent hash
+  PASS: hashIp handles unknown IP
+  PASS: checkRateLimit allows submissions within limit
+  PASS: checkRateLimit rejects submissions exceeding limit
+  PASS: checkRateLimit allows different identifiers independently
+  PASS: processSubmission creates a pending property
+  PASS: processSubmission enforces idempotency - same key same payload returns cached result
+  PASS: processSubmission rejects same key with different payload
+  PASS: processSubmission accepts new key for different payload
+  PASS: processSubmission rejects invalid submission data
+
+Service tests: 16 passed, 0 failed
+
+✔ tests\unit\submission-service.test.mjs (1728.1392ms)
+
+=== Property Submission Validation Unit Tests ===
+
+  PASS: valid submission passes validation
+  PASS: missing required fields returns errors
+  PASS: invalid email returns error
+  PASS: invalid price returns error
+  PASS: invalid state returns error
+  PASS: invalid purpose returns error
+  PASS: excessive title length returns error
+  PASS: unexpected fields are rejected
+  PASS: invalid phone number returns error
+  PASS: invalid relationship returns error
+  PASS: unchecked agreement returns error
+  PASS: international phone format (+234) is accepted
+  PASS: zero bedrooms is valid for land
+
+Validation tests: 13 passed, 0 failed
+
+✔ tests\unit\submission-validation.test.mjs (522.3994ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5348.0242
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file                              | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ src                               |        |          |         | 
+ℹ  database                         |        |          |         | 
+ℹ   connection.mjs                  |  48.75 |    42.86 |   33.33 | 36-62 79-80 82-121 132 142-151 159-160
+ℹ   indexes.mjs                     |  16.54 |   100.00 |    0.00 | 33-254
+ℹ  security                         |        |          |         | 
+ℹ   password.mjs                    |  69.76 |    72.22 |   88.89 | 86-90 103-104 110-164
+ℹ   session.mjs                     |  55.16 |    46.67 |   66.67 | 16-19 35-53 65-75 82-87 104-151 164-165 168-175 188-195 206-212
+ℹ  services                         |        |          |         | 
+ℹ   admin-auth.mjs                  |  39.20 |   100.00 |    0.00 | 44-49 67-121 138-201 211-236 249-268 277-295 307-308 320-324
+ℹ   cloudinary-service.mjs          |  50.28 |    61.54 |   37.50 | 35-39 56-60 97-98 100-101 104-105 156-255 270-285 295-306 315-346
+ℹ   email-service.mjs               |  61.51 |    81.48 |   71.43 | 104-105 135-208 218-238
+ℹ   enquiry-service.mjs             |  31.62 |    88.37 |   46.67 | 198-199 207-208 211-212 215-216 273-282 302-500 518-623 631-683 694-815 826-914 925-1042 1053-1143
+ℹ   inspection-service.mjs          |  30.65 |    91.67 |   38.89 | 103-115 262-289 301-310 322-334 355-589 606-701 710-764 779-890 907-1041 1058-1159 1172-1259
+ℹ   notification-outbox.mjs         |  27.30 |   100.00 |   20.00 | 45-48 57-66 121-212 225-275 284-330 343-412 427-527 540-638
+ℹ   notification-templates.mjs      | 100.00 |    58.62 |  100.00 | 
+ℹ   property-moderation.service.mjs |  36.19 |    70.00 |   91.67 | 58-59 61-64 86-89 105-120 159-180 201-206 211-283 304-309 315-389 419-492 521-594 608-641 643-658 661-709 731-774
+ℹ   submission-service.mjs          |  43.00 |    31.43 |   72.73 | 35-39 51-55 169-175 193-306 308-348 378-392 394-397 400-413 416-458 470-514
+ℹ  validators                       |        |          |         | 
+ℹ   property-submission.mjs         |  80.48 |    81.45 |  100.00 | 137-138 157-158 193-198 216 232-233 239 241-242 257 259-260 266 268-269 280-281 285-286 290-291 295 297-298 302-303 311-312 321-370 375 377-378 393
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                         |  46.61 |    73.43 |   60.14 | 
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report

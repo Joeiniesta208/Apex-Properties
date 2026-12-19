@@ -4,7 +4,7 @@
    APEX PROPERTIES - CONTACT FORM
    Customer enquiry submission connected to backend API.
    Phase 10: Customer enquiries and contact management.
-========================================= */
+   ========================================= */
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -121,23 +121,43 @@ contactForm.addEventListener("submit", async (event) => {
       body: JSON.stringify(enquiryData)
     });
 
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || result.message || "Enquiry submission failed.");
+    // Handle non-JSON or malformed responses safely
+    let result;
+    try {
+      result = await response.json();
+    } catch (parseError) {
+      // Response body is not valid JSON — show error and exit
+      formStatus.textContent = "Invalid response from server. Please try again later.";
+      formStatus.classList.add("error");
+      return;
     }
 
-    // Success - show reference
+    // Check HTTP status first
+    if (!response.ok) {
+      // Server returned error status — display error from response
+      formStatus.textContent = result.error || result.message || "Enquiry submission failed.";
+      formStatus.classList.add("error");
+      return;
+    }
+
+    // Check business logic success flag
+    if (!result.success) {
+      // Business logic error (validation, rate limit, etc.)
+      formStatus.textContent = result.error || result.message || "Enquiry submission failed.";
+      formStatus.classList.add("error");
+      return;
+    }
+
+    // Success — show reference
     formStatus.textContent =
-      result.message || `Thank you for contacting Apex Properties. Your enquiry reference is ${result.data.enquiryReference}.`;
+      result.message || `Thank you for contacting Apex Properties. Your enquiry reference is ${result.data.enquiryReference || "N/A"}.`;
     formStatus.classList.add("success");
     contactForm.reset();
 
   } catch (error) {
-    formStatus.textContent =
-      error.message || "Something went wrong. Please try again later.";
+    // Network error or unexpected issue
+    formStatus.textContent = "Something went wrong. Please try again later.";
     formStatus.classList.add("error");
-
   } finally {
     isSubmitting = false;
     submitButton.disabled = false;
