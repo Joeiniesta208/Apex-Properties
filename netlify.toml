@@ -26,6 +26,8 @@
   #
   # Do NOT set `runtime` here — it is not a recognized setting for controlling
   # the Node.js function runtime and will be ignored by Netlify.
+  #
+  # See: https://docs.netlify.com/build/functions/configuration/#nodejs-runtime
 
 [functions.aws_lambda]
   # NOTE (Phase 22): Same as above — Node.js function runtime is controlled
@@ -33,16 +35,16 @@
 
 # Scheduled functions for production operations
 # Notification delivery worker - runs every 5 minutes
-[functions."process-scheduled"]
+[[functions."process-scheduled"]]
   schedule = "*/5 * * * *"
 
 # Cloudinary orphan cleanup - runs daily at 2 AM UTC
-[functions."cleanup-scheduled"]
+[[functions."cleanup-scheduled"]]
   schedule = "0 2 * * *"
 
 [[redirects]]
   from = "/api/health"
-  to = "/.netlify/functions/health"
+  to = "/.netfify/functions/health"
   status = 200
 
 [[redirects]]
