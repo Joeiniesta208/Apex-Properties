@@ -1,1 +1,222 @@
-﻿
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Apex Properties - Learn about our mission, team, and property philosophy">
+    <title>About Us | Apex Properties</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="./assets/images/favicon.ico">
+    <link rel="shortcut icon" href="./assets/images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/apple-touch-icon.png">
+    <link rel="android-chrome-192x192" href="./assets/images/android-chrome-192x192.png">
+    <link rel="android-chrome-512x512" href="./assets/images/android-chrome-512x512.png">
+    <meta name="theme-color" content="#173f35">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <a href="index.html" class="logo">
+        <div class="logo-icon">AP</div>
+        <div>
+            <strong>APEX<span>PROPERTIES</span></strong>
+            <small>REAL ESTATE & PROPERTIES</small>
+        </div>
+    </a>
+
+    <nav class="desktop-nav">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="list.html">List Your Property</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="mobile-menu" id="mobileMenu">
+    <div class="menu-header">
+        <h3>Explore ApexProperties</h3>
+        <button id="closeMenu" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="list.html">List Your Property</a>
+    </nav>
+
+    <div class="menu-bottom">
+        <p>Looking for your next property?</p>
+        <a href="properties.html" class="menu-cta">Explore Properties</a>
+    </div>
+</aside>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800" alt="Premium property interior" loading="lazy">
+            </div>
+
+            <div class="about-content">
+                <span class="section-tag">ABOUT OUR COMPANY</span>
+                <h2>Real Estate Decisions Deserve the Right Partner.</h2>
+                <p>
+                    We are committed to making property transactions easier,
+                    more transparent and more rewarding. Whether you are
+                    buying, selling, renting or investing, our team is here
+                    to guide you through every step.
+                </p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Years of Experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Properties Listed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Client Satisfaction</span>
+                    </div>
+                </div>
+                <a href="#contact" class="primary-btn">Get in Touch →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <span class="section-tag">LET'S TALK PROPERTY</span>
+        <h2>We're Here to Help You Find the Right Property.</h2>
+        <p>Have questions? Our team is ready to assist you.</p>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <span>☎</span>
+                <div>
+                    <strong>Call Us</strong>
+                    <p>+234 7056206407</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <span>✉</span>
+                <div>
+                    <strong>Email Us</strong>
+                    <p>joswephfrancis208@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <span>⌖</span>
+                <div>
+                    <strong>Visit Our Office</strong>
+                    <p>7 Etudo Street Achara Layout, Enugu Nigeria</p>
+                </div>
+            </div>
+        </div>
+
+        <form class="contact-form">
+            <h3>Send Us a Message</h3>
+
+            <div class="form-group">
+                <label>Your Name *</label>
+                <input type="text" required placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" required placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label>Subject</label>
+                <select>
+                    <option>Property Enquiry</option>
+                    <option>Buying a Property</option>
+                    <option>Selling a Property</option>
+                    <option>Inspection Request</option>
+                    <option>General Enquiry</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Message *</label>
+                <textarea rows="5" required placeholder="How can we help you?"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Send Message →</button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="logo footer-logo">
+                <div class="logo-icon">AP</div>
+                <div>
+                    <strong>APEX<span>PROPERTIES</small></span>
+                </div>
+            </a>
+            <p>Your trusted partner for buying, selling, renting and investing in real estate.</p>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="properties.html">Properties</a>
+            <a href="list.html">List Property</a>
+        </div>
+
+        <div>
+            <h4>Property Types</h4>
+            <a href="properties.html">Houses</a>
+            <a href="properties.html">Apartments</a>
+            <a href="properties.html">Lands</a>
+            <a href="properties.html">Commercial</a>
+        </div>
+
+        <div>
+            <h4>Get in Touch</h4>
+            <a href="contact.html">Contact Us</a>
+            <a href="#inspection">Book Inspection</a>
+            <a href="#locations">Our Locations</a>
+            <a href="list.html">Sell With Us</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Apex Properties. All Rights Reserved.</p>
+        <p>Designed for better property experiences.</p>
+    </div>
+</footer>
+
+<script src="./assets/js/about.js"></script>
+</body>
+</html>
