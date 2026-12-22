@@ -35,11 +35,11 @@
 
 # Scheduled functions for production operations
 # Notification delivery worker - runs every 5 minutes
-[[functions."process-scheduled"]]
+[functions.'process-scheduled']
   schedule = "*/5 * * * *"
 
 # Cloudinary orphan cleanup - runs daily at 2 AM UTC
-[[functions."cleanup-scheduled"]]
+[functions.'cleanup-scheduled']
   schedule = "0 2 * * *"
 
 [[redirects]]
